@@ -9,7 +9,7 @@ Personal portfolio of **Ashenafi Bancha Bassa**: Full-Stack Software Engineer, A
 Sections: Hero · About (with localization work) · Tech Stack · AI Toolkit · Projects (+ GitHub activity) · Experience · Education · Certificates · CV · Contact.
 
 - Premium dark and light themes built on CSS design tokens (`src/index.css`). The site follows the OS theme until a visitor picks one.
-- Secure contact form through Supabase Edge Functions and Cloudflare Turnstile.
+- Contact form that opens the visitor's email app with the message pre-filled (no backend or API keys).
 - Respects `prefers-reduced-motion`, includes a skip link, and is fully responsive.
 
 ## Editing content
@@ -28,7 +28,6 @@ Replace `public/assets/docs/Ashenafi_Bancha_Resume.pdf` to update the CV, and `p
 - Vite
 - Tailwind CSS
 - Framer Motion
-- Supabase Edge Functions
 
 ## Getting Started
 

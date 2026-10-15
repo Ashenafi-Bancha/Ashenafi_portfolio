@@ -1,26 +1,23 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Send, AlertTriangle } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle2, Copy, Send } from 'lucide-react';
 import { profile, socialLinks } from '../data/profile';
-import { isSupabaseConfigured } from '../lib/supabase';
-import { submitContactMessage } from '../services/contactMessages';
-import TurnstileWidget from './TurnstileWidget';
-import { useTheme } from '../context/useTheme';
 import { Accent, Reveal, Section, SocialIcon } from './ui';
 
 const emptyForm = { name: '', email: '', subject: '', message: '' };
 
-const Contact: React.FC = () => {
-  const { theme } = useTheme();
-  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-  const isTurnstileConfigured = Boolean(turnstileSiteKey);
-  const isContactFormConfigured = isSupabaseConfigured && isTurnstileConfigured;
+/** Builds a mailto: link so the visitor's own email app sends the message. No backend needed. */
+const buildMailto = ({ name, email, subject, message }: typeof emptyForm) => {
+  const body = `${message.trim()}
 
+— ${name.trim()}
+${email.trim()}`;
+  return `mailto:${profile.email}?subject=${encodeURIComponent(subject.trim())}&body=${encodeURIComponent(body)}`;
+};
+
+const Contact: React.FC = () => {
   const [formData, setFormData] = useState(emptyForm);
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-  const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [status, setStatus] = useState<'idle' | 'success'>('idle');
   const [copied, setCopied] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -37,45 +34,12 @@ const Contact: React.FC = () => {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!turnstileToken) {
-      setStatus('error');
-      setErrorMessage('Please complete the anti-spam verification challenge before sending your message.');
-      return;
-    }
-
-    setStatus('sending');
-    setErrorMessage('');
-
-    const result = await submitContactMessage({ ...formData, turnstileToken });
-
-    if (!result.ok) {
-      setStatus('error');
-      setErrorMessage(result.errorMessage || 'Failed to send your message. Please try again.');
-      setTurnstileResetSignal((previous) => previous + 1);
-      return;
-    }
-
+    window.location.href = buildMailto(formData);
     setStatus('success');
-    setTurnstileToken(null);
-    setTurnstileResetSignal((previous) => previous + 1);
-    setFormData(emptyForm);
-
-    window.setTimeout(() => {
-      setStatus('idle');
-      setErrorMessage('');
-    }, 4000);
+    window.setTimeout(() => setStatus('idle'), 6000);
   };
-
-  const submitLabel = !isSupabaseConfigured
-    ? 'Messaging unavailable'
-    : !isTurnstileConfigured
-      ? 'Verification unavailable'
-      : !turnstileToken
-        ? 'Complete verification to send'
-        : 'Send message';
 
   return (
     <Section
@@ -155,14 +119,7 @@ const Contact: React.FC = () => {
         {/* Form */}
         <Reveal delay={0.08} className="card p-6 sm:p-8">
           <h3 className="text-xl font-semibold">Send a message</h3>
-          <p className="mt-1 text-sm text-muted">Tell me about the role, project or idea.</p>
-
-          {!isContactFormConfigured && (
-            <div className="mt-5 flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200">
-              <AlertTriangle size={18} className="shrink-0" />
-              The contact form is being configured. Please reach me by email or the links alongside in the meantime.
-            </div>
-          )}
+          <p className="mt-1 text-sm text-muted">Tell me about the role, project or idea. Sending opens your email app with the message ready to go.</p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
@@ -216,49 +173,32 @@ const Contact: React.FC = () => {
               />
             </label>
 
-            {isTurnstileConfigured && (
-              <TurnstileWidget
-                siteKey={turnstileSiteKey}
-                onTokenChange={setTurnstileToken}
-                resetSignal={turnstileResetSignal}
-                theme={theme}
-              />
-            )}
-
-            <button
-              type="submit"
-              disabled={status === 'sending' || !isContactFormConfigured || !turnstileToken}
-              className="btn-primary w-full !py-3.5 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {status === 'sending' ? (
+            <button type="submit" className="btn-primary w-full !py-3.5">
+              {status === 'success' ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" /> Sending…
-                </>
-              ) : status === 'success' ? (
-                <>
-                  <CheckCircle2 size={16} /> Message sent
+                  <CheckCircle2 size={16} /> Email app opened
                 </>
               ) : (
                 <>
-                  <Send size={16} /> {submitLabel}
+                  <Send size={16} /> Send message
                 </>
               )}
             </button>
 
             <AnimatePresence>
-              {(status === 'success' || status === 'error') && (
+              {status === 'success' && (
                 <motion.p
                   role="status"
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className={`rounded-2xl border p-4 text-center text-sm ${
-                    status === 'success'
-                      ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200'
-                      : 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-200'
-                  }`}
+                  className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center text-sm text-emerald-700 dark:text-emerald-200"
                 >
-                  {status === 'success' ? "Thanks for reaching out! I'll get back to you soon." : errorMessage}
+                  Your email app should open with the message filled in. Just press send. If it didn&apos;t open, email me at{' '}
+                  <a href={`mailto:${profile.email}`} className="font-semibold underline underline-offset-2">
+                    {profile.email}
+                  </a>
+                  .
                 </motion.p>
               )}
             </AnimatePresence>
