@@ -1,116 +1,112 @@
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Briefcase, GraduationCap, Rocket, Workflow } from 'lucide-react';
-import { heroStats, profile } from '../data/profile';
+import React from 'react';
+import { Layers, Puzzle, ShieldCheck } from 'lucide-react';
+import { profile } from '../data/profile';
+import { Accent, Reveal, Section } from './ui';
 
-const About: React.FC = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-120px' });
+const pillars = [
+  {
+    icon: Layers,
+    title: 'Full-stack product engineering',
+    text: 'From data model to pixel — APIs, databases and interfaces designed together so the whole product holds up.',
+  },
+  {
+    icon: Puzzle,
+    title: 'Problem solving',
+    text: 'I break complex business needs like bookings, dispatch, reservations and payments into simple, dependable systems.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Quality by default',
+    text: 'Accessibility, performance and secure-by-design habits sharpened at INSA and in production ERP work.',
+  },
+];
 
-  const strengths = [
-    {
-      icon: Workflow,
-      title: 'Systems Thinking',
-      text: 'Designing products with scalable architecture, clear boundaries, and maintainable code paths.',
-    },
-    {
-      icon: Briefcase,
-      title: 'Product Delivery',
-      text: 'Converting ambiguous product goals into shipped features with measurable business impact.',
-    },
-    {
-      icon: GraduationCap,
-      title: 'CS Foundation',
-      text: 'Strong grounding in algorithms, data structures, and software engineering fundamentals.',
-    },
-    {
-      icon: Rocket,
-      title: 'Execution Speed',
-      text: 'Iterating fast without sacrificing reliability, accessibility, or interface quality.',
-    },
-  ];
+/** A tiny syntax-highlighted "profile" rendered as code. */
+const CodeCard: React.FC = () => {
+  const k = 'text-accent';
+  const s = 'text-accent3';
+  const p = 'text-accent2';
+  const c = 'text-subtle';
 
   return (
-    <section id="about" className="section-shell">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_20%,rgba(45,212,191,0.12),transparent_40%),radial-gradient(circle_at_95%_80%,rgba(59,130,246,0.15),transparent_45%)]" />
+    <div className="card flex h-full flex-col overflow-hidden !bg-elevated/60">
+      <div className="flex items-center gap-2 border-b hairline px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        <span className="ml-2 font-mono text-[11px] text-subtle">ashenafi.ts</span>
       </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55 }}
-          className="mb-14 text-center"
-        >
-          <h2 className="text-4xl font-bold text-white sm:text-5xl">
-            About <span className="text-gradient-brand">Ashenafi</span>
-          </h2>
-        </motion.div>
-
-        <div className="grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
-          <motion.article
-            initial={{ opacity: 0, x: -34 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.15, duration: 0.6 }}
-            className="glass-panel shadow-glow p-7 sm:p-10"
-          >
-            <p className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Ashenafi Bancha</p>
-
-            <p className="mb-5 text-base leading-relaxed text-slate-200 sm:text-lg">
-              I am a full-stack engineer and computer science student focused on building products that feel premium,
-              perform reliably, and scale cleanly from first users to real growth.
-            </p>
-
-            <p className="mb-5 text-sm leading-relaxed text-slate-300 sm:text-base">
-              My work sits at the intersection of product strategy and engineering depth: from frontend experience architecture
-              to backend API design and database modeling. I care deeply about creating digital systems that are both elegant and dependable.
-            </p>
-
-            <p className="mb-8 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Based in {profile.location}, I collaborate with teams and founders to ship software that solves meaningful problems
-              and represents world-class quality.
-            </p>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {heroStats.slice(0, 3).map((stat) => (
-                <div key={stat.label} className="rounded-xl border border-cyan-300/25 bg-slate-900/80 p-4">
-                  <p className="text-2xl font-extrabold text-white">{stat.value}</p>
-                  <p className="text-xs text-slate-400">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </motion.article>
-
-          <motion.div
-            initial={{ opacity: 0, x: 34 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1"
-          >
-            {strengths.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.25 + index * 0.08, duration: 0.4 }}
-                whileHover={{ y: -4 }}
-                className="glass-panel p-5"
-              >
-                <div className="mb-3 flex items-center gap-3">
-                  <span className="rounded-lg border border-cyan-300/30 bg-cyan-400/10 p-2 text-cyan-200">
-                    <item.icon size={18} />
-                  </span>
-                  <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                </div>
-                <p className="text-sm leading-relaxed text-slate-300">{item.text}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </div>
-    </section>
+      <pre className="flex-1 overflow-x-auto p-5 font-mono text-[12.5px] leading-6">
+        <code>
+          <span className={c}>// hello, world 👋</span>
+          {'\n'}
+          <span className={k}>const</span> <span className={p}>engineer</span> = {'{'}
+          {'\n  '}name: <span className={s}>'{profile.firstName} {profile.lastName}'</span>,
+          {'\n  '}role: <span className={s}>'Full-Stack Engineer'</span>,
+          {'\n  '}degree: <span className={s}>'BSc CS @ AAU'</span>,
+          {'\n  '}based: <span className={s}>'Addis Ababa 🇪🇹'</span>,
+          {'\n  '}stack: [<span className={s}>'React'</span>, <span className={s}>'Next.js'</span>,
+          {'\n          '}<span className={s}>'Node'</span>, <span className={s}>'Postgres'</span>],
+          {'\n  '}copilots: [<span className={s}>'Claude Code'</span>,
+          {'\n             '}<span className={s}>'Cursor'</span>, <span className={s}>'Antigravity'</span>],
+          {'\n  '}openToWork: <span className={k}>true</span>,
+          {'\n'}
+          {'};'}
+        </code>
+      </pre>
+    </div>
   );
 };
+
+const About: React.FC = () => (
+  <Section
+    id="about"
+    index="01"
+    eyebrow="About me"
+    title={
+      <>
+        Engineer by training, <Accent>builder</Accent> by nature.
+      </>
+    }
+  >
+    <div className="grid gap-4 lg:grid-cols-6">
+      <Reveal className="card p-7 sm:p-9 lg:col-span-4">
+        <p className="text-pretty text-xl font-medium leading-relaxed sm:text-2xl">
+          I&apos;m a full-stack software engineer and{' '}
+          <span className="text-gradient font-semibold">Computer Science graduate from Addis Ababa University</span>, who
+          loves solving real problems with clean, reliable software.
+        </p>
+        <div className="mt-6 space-y-4 text-pretty leading-relaxed text-muted">
+          <p>
+            Today I&apos;m a {profile.currentRole.title} at <span className="text-fg">{profile.currentRole.company}</span>,
+            modernizing enterprise ERP systems. Before that I built an LMS for a film &amp; software college, trained in
+            secure development at INSA, and shipped products for clients across education, real estate and fintech.
+          </p>
+          <p>
+            I love the hard part: understanding the real problem, designing a clean architecture and shipping something
+            that holds up in production. I also use modern AI tools to move faster, while owning every review and every result.
+          </p>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.1} className="lg:col-span-2">
+        <CodeCard />
+      </Reveal>
+
+      {pillars.map((pillar, i) => (
+        <Reveal key={pillar.title} delay={0.05 * i} className="lg:col-span-2">
+          <div className="card card-hover h-full p-7">
+            <span className="mb-6 grid h-11 w-11 place-items-center rounded-2xl border hairline bg-elevated text-accent">
+              <pillar.icon size={20} />
+            </span>
+            <h3 className="text-lg font-semibold">{pillar.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{pillar.text}</p>
+          </div>
+        </Reveal>
+      ))}
+
+    </div>
+  </Section>
+);
 
 export default About;

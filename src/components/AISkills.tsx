@@ -1,128 +1,155 @@
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Bot, BrainCircuit, Sparkles, Wand2 } from 'lucide-react';
+import { BadgeCheck, BookOpen, GraduationCap } from 'lucide-react';
+import { aiLearning, aiPrinciples, aiTools, type AITool } from '../data/content';
+import { Accent, Reveal, Section } from './ui';
 
-interface AIToolItem {
-  name: string;
-  role: string;
-  useCase: string;
-}
+/** Card with a soft light that follows the cursor. */
+const SpotlightCard: React.FC<{ tool: AITool; index: number }> = ({ tool, index }) => {
+  const ref = useRef<HTMLDivElement>(null);
 
-const aiTools: AIToolItem[] = [
-  {
-    name: 'Cursor',
-    role: 'AI Code Editor',
-    useCase: 'Fast code generation, refactoring, and context-aware implementation support.',
-  },
-  {
-    name: 'Bolt',
-    role: 'Rapid Builder',
-    useCase: 'Quick prototyping and accelerating interface-to-feature iteration cycles.',
-  },
-  {
-    name: 'Antigravity',
-    role: 'AI Workflow Tool',
-    useCase: 'AI-assisted exploration and task acceleration during feature development.',
-  },
-  {
-    name: 'GitHub Copilot',
-    role: 'Pair Programmer',
-    useCase: 'Inline coding assistance for boilerplate reduction and implementation speed.',
-  },
-];
-
-const aiCapabilities = [
-  'AI-assisted planning and architecture breakdown',
-  'Prompting for implementation options and edge-case coverage',
-  'Faster debugging through AI-guided reasoning',
-  'Refactoring support while keeping codebase readability',
-  'Documentation and summary generation for deliverables',
-  'Human review and final engineering judgment before shipping',
-];
-
-const AISkills: React.FC = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-120px' });
+  const onMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--x', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--y', `${event.clientY - rect.top}px`);
+  };
 
   return (
-    <section id="ai" className="section-shell">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(14,165,233,0.14),transparent_36%),radial-gradient(circle_at_82%_78%,rgba(16,185,129,0.13),transparent_42%)]" />
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      style={{ '--brand': tool.color } as React.CSSProperties}
+      className="card card-hover group h-full overflow-hidden p-7"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: 'radial-gradient(420px circle at var(--x) var(--y), rgb(var(--accent) / 0.12), transparent 60%)',
+        }}
+      />
+      <div className="relative flex items-start justify-between">
+        <span className="grid h-14 w-14 place-items-center rounded-2xl border hairline bg-elevated text-[color:var(--brand)]">
+          <tool.icon size={26} />
+        </span>
+        <span className="font-mono text-xs text-subtle">0{index + 1}</span>
+      </div>
+      <div className="relative mt-8">
+        <div className="flex items-center gap-2">
+          <h3 className="text-2xl font-semibold">{tool.name}</h3>
+          <span className="inline-flex items-center gap-1 rounded-full bg-accent3/15 px-2 py-0.5 text-[11px] font-semibold text-accent3">
+            <BadgeCheck size={12} /> {tool.level}
+          </span>
+        </div>
+        <p className="mt-1 font-mono text-xs text-subtle">by {tool.maker}</p>
+        <p className="mt-4 text-sm leading-relaxed text-muted">{tool.usage}</p>
+      </div>
+    </div>
+  );
+};
+
+const AISkills: React.FC = () => {
+  const featured = aiTools.filter((tool) => tool.level === 'Expert');
+  const rest = aiTools.filter((tool) => tool.level !== 'Expert');
+
+  return (
+    <Section
+      id="ai"
+      index="03"
+      eyebrow="AI toolkit"
+      title={
+        <>
+          AI-native engineer, <Accent>human</Accent> judgement.
+        </>
+      }
+      description="I'm an expert user of today's agentic coding tools, and I'm now learning AI engineering to build AI-powered products myself. The tools multiply my output; I stay accountable for design, correctness and security."
+    >
+      <div className="grid gap-4 md:grid-cols-3">
+        {featured.map((tool, i) => (
+          <Reveal key={tool.name} delay={i * 0.08}>
+            <SpotlightCard tool={tool} index={i} />
+          </Reveal>
+        ))}
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55 }}
-          className="mb-12 text-center"
-        >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200/90">AI Workflow</p>
-          <h2 className="text-4xl font-bold text-white sm:text-5xl">
-            AI tools and <span className="text-gradient-brand">applied engineering</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            I use AI tools to accelerate delivery, improve iteration quality, and support stronger development workflows.
-          </p>
-        </motion.div>
-
-        <div className="grid gap-7 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {aiTools.map((tool, index) => (
-              <motion.article
+      <div className="mt-4 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+        <Reveal className="card p-6 sm:p-7">
+          <p className="eyebrow mb-5">Also in my daily toolkit</p>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {rest.map((tool) => (
+              <li
                 key={tool.name}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.08 * index, duration: 0.4 }}
-                className="glass-panel p-5"
+                style={{ '--brand': tool.color } as React.CSSProperties}
+                className="flex gap-3 rounded-2xl border hairline bg-elevated/40 p-4"
               >
-                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-cyan-200">{tool.role}</p>
-                <h3 className="mb-2 text-xl font-bold text-white">{tool.name}</h3>
-                <p className="text-sm leading-relaxed text-slate-300">{tool.useCase}</p>
-              </motion.article>
+                <tool.icon size={20} className="mt-0.5 shrink-0 text-[color:var(--brand)]" aria-hidden />
+                <div>
+                  <p className="text-sm font-semibold">
+                    {tool.name} <span className="font-normal text-subtle">· {tool.level}</span>
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">{tool.usage}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
+        </Reveal>
 
-          <motion.aside
-            initial={{ opacity: 0, x: 24 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="glass-panel p-6 sm:p-7"
-          >
-            <div className="mb-5 flex items-center gap-3">
-              <span className="rounded-lg border border-cyan-300/30 bg-cyan-400/10 p-2 text-cyan-100">
-                <Bot size={18} />
+        <Reveal delay={0.08} className="card relative overflow-hidden p-6 sm:p-7">
+          <div aria-hidden className="absolute -right-16 -top-16 h-48 w-48 rounded-full orb blur-3xl" />
+          <p className="eyebrow mb-5">How I work with AI</p>
+          <ol className="relative space-y-5">
+            {aiPrinciples.map((principle, i) => (
+              <li key={principle.title} className="flex gap-4">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-fg font-mono text-[11px] font-semibold text-bg">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="font-semibold">{principle.title}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted">{principle.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </div>
+
+      <Reveal className="mt-4">
+        <div className="card noise relative overflow-hidden p-7 sm:p-9">
+          <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full orb blur-3xl" />
+          <div aria-hidden className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full orb blur-3xl" />
+          <div className="relative grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-accent2/40 bg-accent2/10 px-3 py-1 text-xs font-semibold text-accent2">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent2 opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent2" />
+                </span>
+                Currently learning
               </span>
-              <h3 className="text-2xl font-bold text-white">AI Working Skills</h3>
+              <h3 className="mt-5 text-3xl font-semibold sm:text-4xl">
+                <GraduationCap className="mb-1 mr-2 inline text-accent2" size={30} aria-hidden />
+                {aiLearning.title}
+              </h3>
+              <p className="mt-3 max-w-md text-pretty leading-relaxed text-muted">{aiLearning.summary}</p>
             </div>
-
-            <ul className="space-y-3 text-sm leading-relaxed text-slate-300">
-              {aiCapabilities.map((capability) => (
-                <li key={capability} className="flex gap-3">
-                  <span className="mt-0.5 text-cyan-200">•</span>
-                  <span>{capability}</span>
+            <ol className="grid gap-2 sm:grid-cols-2">
+              {aiLearning.topics.map((topic, i) => (
+                <li key={topic.name} className="flex gap-3 rounded-2xl border bg-elevated/50 p-4 backdrop-blur-sm">
+                  <span className="font-mono text-[11px] text-accent2">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <p className="flex items-center gap-1.5 text-sm font-semibold">
+                      <BookOpen size={13} className="text-subtle" aria-hidden /> {topic.name}
+                    </p>
+                    <p className="mt-0.5 text-xs text-muted">{topic.note}</p>
+                  </div>
                 </li>
               ))}
-            </ul>
-
-            <div className="mt-6 grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-cyan-300/30 bg-cyan-500/10 p-3 text-center">
-                <Sparkles className="mx-auto mb-1 text-cyan-200" size={16} />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-cyan-100">Speed</p>
-              </div>
-              <div className="rounded-xl border border-emerald-300/30 bg-emerald-500/10 p-3 text-center">
-                <BrainCircuit className="mx-auto mb-1 text-emerald-200" size={16} />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-emerald-100">Quality</p>
-              </div>
-              <div className="rounded-xl border border-violet-300/35 bg-violet-500/10 p-3 text-center">
-                <Wand2 className="mx-auto mb-1 text-violet-200" size={16} />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-violet-100">Iteration</p>
-              </div>
-            </div>
-          </motion.aside>
+            </ol>
+          </div>
         </div>
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   );
 };
 

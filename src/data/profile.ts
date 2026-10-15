@@ -4,55 +4,56 @@ export interface NavigationItem {
 }
 
 export const navigationItems: NavigationItem[] = [
-  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'stack', label: 'Stack' },
   { id: 'ai', label: 'AI' },
-  { id: 'certifications', label: 'Certs' },
   { id: 'projects', label: 'Projects' },
+  { id: 'clients', label: 'Clients' },
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
-  { id: 'translation', label: 'Translation' },
-  { id: 'github', label: 'GitHub' },
+  { id: 'certificates', label: 'Certificates' },
+  { id: 'resume', label: 'CV' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export const profile = {
   initials: 'AB',
   firstName: 'Ashenafi',
+  lastName: 'Bancha',
   fullName: 'Ashenafi Bancha Bassa',
   role: 'Full-Stack Software Engineer',
-  subtitle: 'Computer Science Student | Builder of Scalable Digital Systems',
+  roles: ['Full-Stack Software Engineer', 'Problem Solver', 'Product Builder', 'CS Graduate · Addis Ababa University'],
   heroSummary:
-    'I engineer scalable web platforms that blend elegant user experiences with reliable backend architecture.',
+    'I design, build and ship complete products, from intuitive interfaces to secure APIs and well-modelled databases. I turn messy business problems into simple, reliable software that companies in Ethiopia and the USA run on every day.',
   location: 'Addis Ababa, Ethiopia',
+  timezone: 'GMT+3',
   email: 'ashenafibanchabassa01@gmail.com',
   phoneDisplay: '+251 93 810 3340',
   phoneRaw: '+251938103340',
   resumeUrl: '/assets/docs/Ashenafi_Bancha_Resume.pdf',
-  availability:
-    'Open to internships, junior full-stack roles, and ambitious freelance projects.',
-  social: {
-    github: 'https://github.com/Ashenafi-Bancha',
-    linkedin: 'https://www.linkedin.com/in/ashenafi-bancha/',
-    telegram: 'https://t.me/ashancha',
-    facebook: 'https://facebook.com/your-profile',
-    whatsapp: 'https://wa.me/251938103340',
-  },
-  photos: {
-    professional: '/assets/images/Ashu.jpg',
-  },
+  resumeFileName: 'Ashenafi_Bancha_Resume.pdf',
+  availability: 'Open to full-time roles, remote work & freelance projects',
+  currentRole: { title: 'Full-Stack Developer', company: 'RedFox ICT Solution Plc' },
+  // Set to an image path (e.g. '/assets/images/me.jpg') to show a portrait in the hero card.
+  photo: '',
 };
 
-export const heroHighlights = [
-  'Product-Driven Engineering',
-  'Scalable Full-Stack Architecture',
-  'Performance & Accessibility First',
+export type SocialKey = 'github' | 'linkedin' | 'telegram' | 'whatsapp' | 'email';
+
+export interface SocialLink {
+  key: SocialKey;
+  label: string;
+  handle: string;
+  url: string;
+}
+
+// Add more networks here (X, Instagram, LeetCode…) and give them an icon in components/SocialIcon.tsx.
+export const socialLinks: SocialLink[] = [
+  { key: 'github', label: 'GitHub', handle: '@Ashenafi-Bancha', url: 'https://github.com/Ashenafi-Bancha' },
+  { key: 'linkedin', label: 'LinkedIn', handle: 'in/ashenafi-bancha', url: 'https://www.linkedin.com/in/ashenafi-bancha/' },
+  { key: 'telegram', label: 'Telegram', handle: '@ashancha', url: 'https://t.me/ashancha' },
+  { key: 'whatsapp', label: 'WhatsApp', handle: profile.phoneDisplay, url: 'https://wa.me/251938103340' },
+  { key: 'email', label: 'Email', handle: profile.email, url: `mailto:${profile.email}` },
 ];
 
-export const heroStats = [
-  { value: '5+', label: 'Featured Projects' },
-  { value: '4th', label: 'Year CS Student' },
-  { value: '8+', label: 'Core Technologies' },
-  { value: '3', label: 'Working Languages' },
-];
+export const githubUsername = 'Ashenafi-Bancha';

@@ -1,217 +1,189 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
-import { useTheme } from '../context/useTheme';
 import { navigationItems, profile } from '../data/profile';
+import { useTheme } from '../context/useTheme';
 
-const Navbar: React.FC = () => {
-  const { theme, setTheme } = useTheme();
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-  const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      setScrolled(currentY > 20);
-
-      const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = pageHeight > 0 ? (currentY / pageHeight) * 100 : 0;
-      setScrollProgress(Math.min(progress, 100));
-
-      const sections = navigationItems.map((item) => document.getElementById(item.id));
-      const scrollPosition = currentY + 130;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(navigationItems[i].id);
-          break;
-        }
-      }
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false);
-      }
-    };
-
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 88;
-      const elementPosition = element.offsetTop - offset;
-      window.scrollTo({
-        top: elementPosition,
-        behavior: 'smooth',
-      });
-    }
-    setIsOpen(false);
-  };
-
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
-
-  const isLight = theme === 'light';
+export const ThemeToggle: React.FC<{ className?: string }> = ({ className = '' }) => {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
   return (
-    <nav
-      aria-label="Primary"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? isLight
-            ? 'border-b border-slate-300/80 bg-white/90 shadow-sm backdrop-blur-xl'
-            : 'border-b border-cyan-300/15 bg-slate-950/75 backdrop-blur-xl'
-          : 'bg-transparent'
-      }`}
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+      title={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+      className={`relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border hairline bg-surface/70 text-fg transition-colors hover:bg-elevated ${className}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <div className="flex-shrink-0">
-            <button
-              onClick={() => scrollToSection('home')}
-              className="flex items-center gap-3"
-              aria-label="Go to top"
-            >
-              <span className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 text-slate-950 font-extrabold flex items-center justify-center shadow-lg shadow-cyan-500/25">
-                {profile.initials}
-              </span>
-              <span className="hidden sm:flex flex-col items-start leading-tight">
-                <span className="text-sm font-semibold text-white">{profile.firstName}</span>
-                <span className="text-xs text-slate-400">Full-Stack Engineer</span>
-              </span>
-            </button>
-          </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={theme}
+          initial={{ y: 14, opacity: 0, rotate: -45 }}
+          animate={{ y: 0, opacity: 1, rotate: 0 }}
+          exit={{ y: -14, opacity: 0, rotate: 45 }}
+          transition={{ duration: 0.22 }}
+        >
+          {isDark ? <Moon size={16} /> : <Sun size={16} />}
+        </motion.span>
+      </AnimatePresence>
+    </button>
+  );
+};
 
-          <div className="hidden md:flex items-center space-x-1">
-            {navigationItems.map((item) => (
-              <motion.button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                whileHover={{ y: -2 }}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                  activeSection === item.id
-                    ? isLight
-                      ? 'border border-cyan-300/60 bg-cyan-100 text-cyan-800'
-                      : 'bg-cyan-400/15 text-cyan-100 border border-cyan-300/40'
-                    : isLight
-                      ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-                      : 'text-slate-300 hover:bg-slate-900/80 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </motion.button>
-            ))}
+const Navbar: React.FC = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
-            <button
-              onClick={toggleTheme}
-              className={`ml-2 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors ${
-                isLight
-                  ? 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
-                  : 'border-slate-700/80 bg-slate-900/80 text-cyan-100 hover:bg-slate-800'
-              }`}
-              aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
-              title={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
-            >
-              {isLight ? <Moon size={18} /> : <Sun size={18} />}
-            </button>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-            <motion.button
-              onClick={() => scrollToSection('contact')}
-              whileHover={{ y: -2, scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="ml-2 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 text-sm font-semibold shadow-lg shadow-cyan-500/25"
-            >
-              Contact
-              <ArrowUpRight size={16} />
-            </motion.button>
-          </div>
+  // Highlight the section currently in the middle band of the viewport.
+  useEffect(() => {
+    const sections = navigationItems
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => Boolean(el));
 
-          <div className="md:hidden flex items-center space-x-2">
-            <button
-              onClick={toggleTheme}
-              className={`p-2 rounded-lg transition-colors ${
-                isLight
-                  ? 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
-                  : 'text-slate-300 hover:bg-slate-900'
-              }`}
-              aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
-              title={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
-            >
-              {isLight ? <Moon size={20} /> : <Sun size={20} />}
-            </button>
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className={`p-2 rounded-lg transition-colors ${
-                isLight
-                  ? 'text-slate-700 hover:bg-slate-100'
-                  : 'text-slate-300 hover:bg-slate-900'
-              }`}
-              aria-label="Toggle menu"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </div>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
 
-      {isOpen && (
-        <div
-          className={`md:hidden backdrop-blur-xl border-t shadow-lg ${
-            isLight
-              ? 'bg-white/95 border-slate-300'
-              : 'bg-slate-950/95 border-slate-800'
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <>
+      <motion.div
+        aria-hidden
+        style={{ scaleX: progress }}
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent"
+      />
+
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:pt-4">
+        <nav
+          aria-label="Primary"
+          className={`mx-auto flex max-w-shell items-center justify-between gap-4 rounded-full border px-3 py-2 transition-all duration-500 sm:px-4 ${
+            scrolled || open
+              ? 'hairline bg-bg/70 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.35)] backdrop-blur-xl'
+              : 'border-transparent bg-transparent'
           }`}
         >
-          <div className="px-4 py-4 space-y-2">
-            {navigationItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${
-                  activeSection === item.id
-                    ? isLight
-                      ? 'border border-cyan-300/60 bg-cyan-100 text-cyan-800'
-                      : 'bg-cyan-400/15 border border-cyan-300/40 text-cyan-100'
-                    : isLight
-                      ? 'text-slate-700 hover:bg-slate-100'
-                      : 'text-slate-300 hover:bg-slate-900'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+          <a href="#home" className="group flex items-center gap-2.5" aria-label="Back to top">
+            <span className="relative grid h-9 w-9 place-items-center rounded-full bg-fg font-mono text-xs font-semibold text-bg">
+              {profile.initials}
+              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-bg bg-accent3" />
+            </span>
+            <span className="hidden text-sm font-semibold tracking-tight sm:block">
+              {profile.firstName} <span className="text-muted">{profile.lastName}</span>
+            </span>
+          </a>
+
+          <ul className="hidden items-center gap-0.5 xl:flex">
+            {navigationItems.map((item) => {
+              const isActive = active === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className={`relative isolate rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                      isActive ? 'text-fg' : 'text-muted hover:text-fg'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        className="absolute inset-0 -z-10 rounded-full bg-elevated"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <a href="#contact" className="btn-primary hidden !px-4 !py-2 text-[13px] sm:inline-flex">
+              Hire me
+              <ArrowUpRight size={14} />
+            </a>
             <button
-              onClick={() => scrollToSection('contact')}
-              className="w-full mt-3 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 text-sm font-semibold"
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              className="grid h-9 w-9 place-items-center rounded-full border hairline bg-surface/70 xl:hidden"
             >
-              Contact
-              <ArrowUpRight size={16} />
+              {open ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
-        </div>
-      )}
+        </nav>
 
-      <div className="absolute bottom-0 left-0 h-[2px] w-full bg-transparent">
-        <div
-          className="h-full bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500 transition-all duration-150"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
-    </nav>
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              id="mobile-menu"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+              className="card mx-auto mt-2 max-w-shell !bg-bg/95 p-3 backdrop-blur-xl xl:hidden"
+            >
+              <ul className="grid grid-cols-2 gap-1">
+                {navigationItems.map((item, i) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      onClick={() => setOpen(false)}
+                      className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors hover:bg-elevated ${
+                        active === item.id ? 'bg-elevated text-fg' : 'text-muted'
+                      }`}
+                    >
+                      <span className="font-mono text-[10px] text-subtle">{String(i + 1).padStart(2, '0')}</span>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={profile.resumeUrl}
+                download={profile.resumeFileName}
+                className="btn-primary mt-3 w-full"
+                onClick={() => setOpen(false)}
+              >
+                Download CV
+              </a>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   );
 };
 
