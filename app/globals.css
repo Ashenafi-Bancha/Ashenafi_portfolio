@@ -1,0 +1,423 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Clean Light: warm off-white, crisp ink, the same blue tuned for contrast. */
+  --bg: #f7f5f0;
+  --surface: #fdfcf9;
+  --elevated: #efece5;
+  --fg: #111110;
+  --muted: #57534e;
+  --subtle: #6f6a64;
+  --line: rgb(17 17 16 / 0.1);
+  --line-strong: rgb(17 17 16 / 0.2);
+  --accent: #2563eb;
+  --accent-ink: #1d4ed8;
+  --accent-soft: rgb(37 99 235 / 0.1);
+  --on-accent: #ffffff;
+  --glow: rgb(37 99 235 / 0.16);
+  --grain-opacity: 0.025;
+  --shadow: 0 1px 2px rgb(17 17 16 / 0.04), 0 18px 40px -24px rgb(17 17 16 / 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  /* Modern Dark: deep near-black, glowing blue, glass surfaces, film grain. */
+  --bg: #0a0a0b;
+  --surface: #111113;
+  --elevated: #18181b;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --subtle: #8b8b94;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --accent: #3b82f6;
+  --accent-ink: #60a5fa;
+  --accent-soft: rgb(59 130 246 / 0.14);
+  --on-accent: #ffffff;
+  --glow: rgb(59 130 246 / 0.35);
+  --grain-opacity: 0.045;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -30px rgb(0 0 0 / 0.9);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  /* The primary button is always the brand blue (#2563EB) for AA contrast with white text. */
+  --color-btn: #2563eb;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --text-display: clamp(3.5rem, 13vw, 13.5rem);
+  --text-h1: clamp(2.75rem, 7vw, 6.5rem);
+  --text-h2: clamp(2.25rem, 5vw, 4.5rem);
+  --text-h3: clamp(1.5rem, 2.4vw, 2.25rem);
+
+  --radius-card: 1.75rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-cinematic: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Primitives                                                          */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 90rem;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  .card {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: color-mix(in oklab, var(--surface) 82%, transparent);
+    box-shadow: var(--shadow);
+  }
+
+  .glass {
+    background: color-mix(in oklab, var(--bg) 70%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid var(--line);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    padding: 0.95rem 1.6rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 200ms var(--ease-out-quart), color 200ms, border-color 200ms, box-shadow 300ms;
+  }
+
+  .btn-primary {
+    background: var(--color-btn);
+    color: #fff;
+    box-shadow: 0 10px 30px -10px var(--glow);
+  }
+  .btn-primary:hover {
+    background: #1d4ed8;
+    box-shadow: 0 14px 40px -10px var(--glow);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
+    color: var(--fg);
+  }
+  .btn-ghost:hover {
+    background: var(--elevated);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: color-mix(in oklab, var(--elevated) 50%, transparent);
+  }
+
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .input {
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: 1rem;
+    background: color-mix(in oklab, var(--elevated) 45%, transparent);
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+    color: var(--fg);
+    transition: border-color 200ms, box-shadow 200ms;
+  }
+  .input::placeholder {
+    color: var(--subtle);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  /* Roll/flip text on hover: the label is duplicated and slides up. */
+  .roll {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .roll > span {
+    display: block;
+    transition: transform 450ms var(--ease-out-expo);
+  }
+  .roll > span + span {
+    position: absolute;
+    inset: 0;
+    transform: translateY(105%);
+  }
+  .group:hover .roll > span:first-child,
+  .roll:hover > span:first-child {
+    transform: translateY(-105%);
+  }
+  .group:hover .roll > span + span,
+  .roll:hover > span + span {
+    transform: translateY(0);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 500ms var(--ease-out-expo);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+
+  .grid-lines {
+    background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+/* Film grain overlay */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -2%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .grain {
+    animation: none;
+    inset: 0;
+  }
+}
+
+/* Decorative wordmarks drawn from data-word so they are not treated as page text. */
+.wordmark::before {
+  content: attr(data-word);
+}
+
+/* Split-text masks need the line wrapper to clip */
+.split-line {
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Preloader is skipped (and never flashes) once seen this session, or with reduced motion. */
+html[data-preloaded] .preloader {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* View transitions: route changes and theme switch                    */
+/* ------------------------------------------------------------------ */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html:not([data-vt='theme'])::view-transition-old(root) {
+  animation-name: vt-fade-out;
+}
+html:not([data-vt='theme'])::view-transition-new(root) {
+  animation-name: vt-slide-in;
+}
+
+html[data-vt='theme']::view-transition-old(root),
+html[data-vt='theme']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(*) {
+  animation-duration: 800ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-2%);
+  }
+}
+
+@keyframes vt-slide-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion                                                      */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .grain {
+    animation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

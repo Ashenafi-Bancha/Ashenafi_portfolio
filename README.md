@@ -1,74 +1,60 @@
-# Personal Portfolio
+# Ashenafi Bancha · Portfolio
 
-A modern, responsive portfolio built with React, TypeScript, Vite, and Tailwind CSS.
+Personal site of **Ashenafi Bancha Bassa**, Full-Stack Web Developer and founder of Marota Tech. Localizing technology and digitalizing businesses, in Ethiopia and abroad.
 
-## Overview
+## Stack
 
-Personal portfolio of **Ashenafi Bancha Bassa**: Full-Stack Software Engineer, AI enthusiast, and Computer Science graduate of Addis Ababa University.
-
-Sections: Hero · About (with localization work) · Tech Stack · AI Toolkit · Projects (+ GitHub activity) · Experience · Education · Certificates · CV · Contact.
-
-- Premium dark and light themes built on CSS design tokens (`src/index.css`). The site follows the OS theme until a visitor picks one.
-- Contact form that opens the visitor's email app with the message pre-filled (no backend or API keys).
-- Respects `prefers-reduced-motion`, includes a skip link, and is fully responsive.
+- **Next.js 16** (App Router) + **TypeScript** (strict) + **React 19**
+- **Tailwind CSS 4** with design tokens as CSS variables (`app/globals.css`)
+- **React Three Fiber** + drei: custom-shader particle globe in the hero
+- **GSAP** + ScrollTrigger + SplitText, **Lenis** smooth scroll synced to GSAP's ticker
+- **Framer Motion** for UI micro-interactions, **next-themes** for dark/light
+- **Resend** (optional) for the contact form, **Vercel Analytics**
 
 ## Editing content
 
-All content lives in two files, so you don't need to edit components:
+Everything you'd want to change lives in `content/`. No component edits needed:
 
-- `src/data/profile.ts`: name, roles, summary, contact details, social links, CV path, navigation
-- `src/data/content.ts`: tech stack, AI tools, projects, experience, education, certificates, languages
+| File | What's in it |
+|---|---|
+| `content/profile.ts` | Name, title, mission, contact details, socials, stats, navigation, portrait (`photo`) |
+| `content/projects.ts` | All projects + case-study text (challenge, solution, features, outcome), clients, **testimonials** |
+| `content/services.ts` | Services, process steps, marquee words |
+| `content/skills.ts` | Tech stack groups (brand colours), AI tools, AI learning roadmap |
+| `content/experience.ts` | Work & education timeline, certificates (hidden until `showCertificates = true`), localization note |
+| `content/i18n/en.ts` | UI strings (add `am.ts` with the same keys for Amharic) |
 
-Replace `public/assets/docs/Ashenafi_Bancha_Resume.pdf` to update the CV, and `public/assets/images/Ashu.jpg` to change the portrait.
+- **Portrait:** put the image in `public/assets/images/` and set `photo` in `content/profile.ts`.
+- **Reviews:** add real client quotes to `testimonials` in `content/projects.ts`; the section switches to a draggable slider.
+- **CV:** replace `public/assets/docs/Ashenafi_Bancha_Resume.pdf`.
+- **Project screenshots:** `public/assets/projects/*.webp`, referenced by `image` in each project.
 
-## Tech Stack
+## Structure
 
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- Framer Motion
-
-## Getting Started
-
-1. Clone the repository
-
-```bash
-git clone https://github.com/Ashenafi-Bancha/Ashenafi_portfolio.git
-cd Ashenafi_portfolio
+```
+app/                  routes: home, /work/[slug] case studies, 404, OG images, sitemap, robots, manifest, /api/contact
+components/sections/  page sections (Hero, About, Services, SelectedWork, AllWork, Process, Experience, TechStack, …)
+components/ui/        Nav + full-screen menu, command palette, cursor, preloader, theme toggle, primitives
+components/three/     particle globe (WebGL) + static SVG fallback
+components/providers/ theme, smooth scroll, route transitions, sound, toasts
+hooks/                useTextReveal, useParallax, useMagnetic, useMediaQuery, useCursor
+lib/                  GSAP setup + motion tokens, GitHub data, SEO/JSON-LD, OG renderer, i18n
+content/              all site content
 ```
 
-2. Install dependencies
+## Develop
 
 ```bash
 npm install
-```
-
-3. Run development server
-
-```bash
-npm run dev
-```
-
-4. Build for production
-
-```bash
+npm run dev        # http://localhost:3000
+npm run lint
+npm run typecheck
 npm run build
 ```
 
-## Available Scripts
+## Deploy (Vercel)
 
-- `npm run dev` starts local development server
-- `npm run lint` runs ESLint
-- `npm run typecheck` runs TypeScript type-checking
-- `npm run build` creates production build
-- `npm run preview` previews production build locally
+Import the repo in Vercel; `vercel.json` pins the framework to Next.js. Optional environment variables are listed in `.env.example`:
 
-## Branching
-
-- `main` stable branch
-- `dev` active development branch
-
-## Contact
-
-For opportunities or collaboration, use the contact section in the portfolio.
+- `RESEND_API_KEY`: enables real email delivery from the contact form (otherwise it offers a pre-filled email).
+- `NEXT_PUBLIC_SITE_URL`: your custom domain, for canonical URLs, sitemap and OG images.
