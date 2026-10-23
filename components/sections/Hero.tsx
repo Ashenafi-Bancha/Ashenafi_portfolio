@@ -7,6 +7,7 @@ import { profile } from '@/content/profile';
 import { marqueeWords } from '@/content/services';
 import { HeroVisual } from '@/components/three/HeroVisual';
 import { heroState } from '@/components/three/heroState';
+import { CvButtons } from '@/components/ui/CvViewer';
 import { Magnetic, VelocityMarquee } from '@/components/ui/primitives';
 import { useIsoLayoutEffect } from '@/hooks/useIsoLayoutEffect';
 import { useTextReveal } from '@/hooks/useTextReveal';
@@ -92,7 +93,8 @@ export function Hero() {
           <p className="max-w-xl text-[clamp(1.1rem,1.6vw,1.5rem)] leading-snug">
             {profile.mission} <span className="text-muted">{profile.heroSummary}</span>
           </p>
-          <div data-hero-fade className="flex flex-wrap items-center gap-3 md:justify-end">
+          <div data-hero-fade className="flex flex-col gap-3 md:items-end">
+            <div className="flex flex-wrap items-center gap-3 md:justify-end">
             <Magnetic>
               <Link href="#contact" className="btn btn-primary group" data-cursor="Hire">
                 Start a project <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -103,6 +105,8 @@ export function Hero() {
                 View work <ArrowDownRight size={16} />
               </Link>
             </Magnetic>
+            </div>
+            <CvButtons size="sm" className="md:justify-end" />
           </div>
         </div>
 

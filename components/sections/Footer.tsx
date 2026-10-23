@@ -1,12 +1,13 @@
 'use client';
 
-import { ArrowUp, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Download, Eye } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { navigation, profile, socialLinks } from '@/content/profile';
 import { localizationNote } from '@/content/experience';
 import { useSmoothScroll } from '@/components/providers/SmoothScroll';
+import { openCv } from '@/components/ui/CvViewer';
 import { Magnetic, RollText, SocialIcon } from '@/components/ui/primitives';
 import { useIsoLayoutEffect } from '@/hooks/useIsoLayoutEffect';
 import { gsap } from '@/lib/animations/gsap';
@@ -95,9 +96,14 @@ export function Footer() {
               <AddisClock />
             </p>
             <p className="text-muted">{profile.timezoneLabel} · {profile.availability}</p>
-            <a href={profile.resumeUrl} download={profile.resumeFileName} className="inline-flex items-center gap-2 font-medium link-underline">
-              <Download size={14} /> Download CV
-            </a>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              <button type="button" onClick={openCv} className="inline-flex items-center gap-2 font-medium link-underline">
+                <Eye size={14} /> View CV
+              </button>
+              <a href={profile.resumeUrl} download={profile.resumeFileName} className="inline-flex items-center gap-2 font-medium link-underline">
+                <Download size={14} /> Download CV
+              </a>
+            </div>
           </div>
         </div>
 

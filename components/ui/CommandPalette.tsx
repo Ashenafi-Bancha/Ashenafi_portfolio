@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Briefcase, CornerDownLeft, Download, Hash, Mail, MessageCircle, Moon, Search, Volume2 } from 'lucide-react';
+import { ArrowRight, Briefcase, CornerDownLeft, Download, Eye, Hash, Mail, MessageCircle, Moon, Search, Volume2 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -10,6 +10,7 @@ import { projects } from '@/content/projects';
 import { useCopyEmail, useSound } from '@/components/providers/Feedback';
 import { useSmoothScroll } from '@/components/providers/SmoothScroll';
 import { useTransitionRouter } from '@/components/providers/Transitions';
+import { openCv } from './CvViewer';
 
 interface Item {
   id: string;
@@ -75,6 +76,7 @@ export function CommandPalette() {
         run: () => setTheme(resolvedTheme === 'light' ? 'dark' : 'light'),
       },
       { id: 'copy', group: 'Actions', label: 'Copy email address', hint: profile.email, icon: Mail, run: copyEmail },
+      { id: 'cv-view', group: 'Actions', label: 'View CV', hint: 'PDF', icon: Eye, run: openCv },
       {
         id: 'cv',
         group: 'Actions',
