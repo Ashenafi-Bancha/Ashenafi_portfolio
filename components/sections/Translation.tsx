@@ -1,8 +1,8 @@
 'use client';
 
-import { ArrowRight, Award, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, MapPin } from 'lucide-react';
 import { useRef } from 'react';
-import { languageBackground, translationProfile, translationProjects, translationStrengths, whyMe } from '@/content/translation';
+import { languageBackground, translationProfile, translationProjects, translationStrengths, whyMe, wolaitaMission } from '@/content/translation';
 import { SectionHeading, TiltCard } from '@/components/ui/primitives';
 import dynamic from 'next/dynamic';
 
@@ -74,7 +74,7 @@ export function Translation() {
               English–Wolaita translation that keeps the <span className="serif-accent text-accent-ink">meaning,</span> not just the words.
             </>
           }
-          description="Accurate, culturally sensitive translation of written content into Wolaita. Proven on a national mobile-money app and a film series, from translator to reviewer."
+          description="Accurate, culturally sensitive translation of written content into Wolaita. Proven on a national mobile-money app, a film series and a full heritage website, from translator to reviewer."
         />
 
         <div className="mt-16">
@@ -121,16 +121,27 @@ export function Translation() {
         </div>
 
         <h3 className="eyebrow mb-6 mt-20 flex">Translation projects</h3>
-        <div ref={grid} className="grid gap-4 md:grid-cols-3">
+        <div ref={grid} className="grid gap-4 md:grid-cols-2">
           {translationProjects.map((project, i) => (
             <TiltCard key={project.title} className="h-full" max={4}>
               <article data-translation-card className="card flex h-full flex-col overflow-hidden">
                 <div className="relative overflow-hidden border-b border-line bg-gradient-to-br from-elevated to-surface p-7">
                   <div aria-hidden className="grid-lines absolute inset-0 opacity-50" />
                   <project.icon aria-hidden strokeWidth={1} className="absolute -bottom-6 -right-4 h-32 w-32 text-accent/15" />
-                  <p className="relative font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
-                    {String(i + 1).padStart(2, '0')} · {project.productNote}
-                  </p>
+                  <div className="relative flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
+                      {String(i + 1).padStart(2, '0')} · {project.productNote}
+                    </p>
+                    {project.status && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-600 dark:text-amber-300">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-60" />
+                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-current" />
+                        </span>
+                        {project.status}
+                      </span>
+                    )}
+                  </div>
                   <h3 className="relative mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-none tracking-[-0.04em]">{project.title}</h3>
                   <p className="relative mt-3 text-sm text-muted">
                     with <span className="font-medium text-fg">{project.partner}</span>
@@ -146,14 +157,47 @@ export function Translation() {
                     ))}
                   </div>
                   <p className="mt-5 text-sm leading-relaxed text-muted">{project.description}</p>
-                  <p className="mt-auto flex items-start gap-2.5 border-t border-line pt-5 text-sm font-medium">
-                    <Award size={17} className="mt-0.5 shrink-0 text-accent" aria-hidden />
-                    {project.outcome}
-                  </p>
+                  <div className="mt-auto flex flex-wrap items-start justify-between gap-3 border-t border-line pt-5 text-sm font-medium">
+                    <p className="flex items-start gap-2.5">
+                      <Award size={17} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+                      {project.outcome}
+                    </p>
+                    {project.link && (
+                      <a href={project.link.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 text-accent-ink">
+                        <span className="link-underline">{project.link.label}</span>
+                        <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             </TiltCard>
           ))}
+        </div>
+
+        {/* The bigger idea: localizing technology, digitalizing Wolaita */}
+        <div className="card relative mt-4 overflow-hidden p-7 sm:p-10">
+          <div aria-hidden className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[var(--glow)] blur-3xl" />
+          <div className="relative grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+            <div>
+              <p className="eyebrow">Localizing technology</p>
+              <h3 className="mt-5 text-[clamp(1.9rem,3.6vw,3rem)] font-medium leading-[1.02] tracking-[-0.04em]">
+                Digitalizing the <span className="serif-accent text-accent-ink">Wolaita</span> language.
+              </h3>
+              <p className="mt-5 max-w-xl leading-relaxed text-muted">{wolaitaMission.text}</p>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {wolaitaMission.areas.map((area) => (
+                <li key={area.label} className="rounded-2xl border border-line bg-bg/40 p-5">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent-ink">
+                    <area.icon size={18} />
+                  </span>
+                  <p className="mt-4 font-medium">{area.label}</p>
+                  <p className="mt-1 text-sm text-muted">{area.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

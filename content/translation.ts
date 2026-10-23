@@ -1,4 +1,4 @@
-import { BadgeCheck, BookOpenCheck, Clapperboard, Languages, ScrollText, Smartphone, SpellCheck2, type LucideIcon } from 'lucide-react';
+import { BadgeCheck, BookOpenCheck, Clapperboard, Globe2, Landmark, Languages, ScrollText, Smartphone, SpellCheck2, TreePine, type LucideIcon } from 'lucide-react';
 
 export const translationProfile = {
   title: 'English–Wolaita Translator',
@@ -60,9 +60,25 @@ export interface TranslationProject {
   icon: LucideIcon;
   description: string;
   outcome: string;
+  status?: 'In progress';
+  link?: { href: string; label: string };
 }
 
 export const translationProjects: TranslationProject[] = [
+  {
+    title: 'Bushaashe Garuwa website',
+    product: 'Bushaashe Garuwa',
+    productNote: 'Heritage & eco-tourism website',
+    partner: 'Bushaashe Garuwa',
+    role: 'Translator & developer',
+    pairs: ['English → Wolaita'],
+    icon: TreePine,
+    description:
+      'Translating the entire Bushaashe Garuwa website into Wolaita: heritage stories, visit information and every interface string, so Wolaita speakers can explore their own heritage in their own language. I also designed and built the site.',
+    outcome: 'Translating the whole website into Wolaita.',
+    status: 'In progress',
+    link: { href: 'https://bushaashegaruwa.com', label: 'bushaashegaruwa.com' },
+  },
   {
     title: 'Telebirr · Phase 1',
     product: 'Telebirr',
@@ -100,6 +116,18 @@ export const translationProjects: TranslationProject[] = [
     outcome: 'Given the reviewer position because of the quality of my translation work.',
   },
 ];
+
+/** The bigger idea behind the translation work. */
+export const wolaitaMission = {
+  title: 'Digitalizing the Wolaita language',
+  text: 'I am working on projects that localize technology and digitalize the Wolaita language: bringing Wolaita into the apps, websites, films and digital archives people use every day, so Wolaita speakers can use technology in their own language.',
+  areas: [
+    { icon: Smartphone, label: 'Apps', text: 'Telebirr mobile money in Wolaita' },
+    { icon: Globe2, label: 'Websites', text: 'Bushaashe Garuwa, fully in Wolaita' },
+    { icon: Clapperboard, label: 'Film', text: 'The Chosen for Wolaita audiences' },
+    { icon: Landmark, label: 'Digital heritage', text: 'Wolaita Digital Museum: history, culture and language tools' },
+  ],
+};
 
 /** Translation partners, shown alongside web clients. */
 export const translationPartners = ['Qine Films', 'Sozo Consultancy'];
