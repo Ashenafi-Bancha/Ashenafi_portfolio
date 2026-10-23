@@ -151,7 +151,7 @@ All sections in §5 are built, plus case-study pages for all 16 projects, the 40
 - MDX blog not added (optional in the brief). Case studies come from `content/projects.ts`.
 - Certificates are hidden until real ones are added (`showCertificates` in `content/experience.ts`).
 
-**Defaults used (confirm or correct):** Marota Tech founder (no year), "Marota Film and Software College, Full-Stack Web Developer, 2024", "INSA Summer Camp, Cybersecurity Intern, 2025", RedFox kept as current role, stats 16+ / 3+ years / 9+ clients / 2 countries, "Book a call" opens WhatsApp, portrait placeholder until a photo is provided.
+**Defaults used (confirm or correct):** ~~Marota Tech founder~~ (removed Oct 2026: not accurate), "Marota Film and Software College, Full-Stack Web Developer, 2024", "INSA Summer Camp, Cybersecurity Intern, 2025", RedFox kept as current role, stats 16+ / 3+ years / 9+ clients / 2 countries, "Book a call" opens WhatsApp, portrait placeholder until a photo is provided.
 
 ### Copy: before → after
 

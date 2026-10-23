@@ -15,7 +15,6 @@ export const keywords = [
   'English to Wolaita translation',
   'Amharic to Wolaita translation',
   'Wolaytta translation',
-  'Marota Tech',
   profile.fullName,
 ];
 
@@ -33,7 +32,7 @@ export const personJsonLd = {
       url: siteUrl,
       email: `mailto:${profile.email}`,
       telephone: profile.phoneRaw,
-      worksFor: { '@type': 'Organization', name: profile.company },
+      worksFor: { '@type': 'Organization', name: profile.currentRole.company },
       alumniOf: [
         { '@type': 'CollegeOrUniversity', name: 'Addis Ababa University' },
         { '@type': 'HighSchool', name: 'Wolaita Liqa School' },
@@ -45,9 +44,9 @@ export const personJsonLd = {
     {
       '@type': 'ProfessionalService',
       '@id': `${siteUrl}/#service`,
-      name: `${profile.company} · ${profile.fullName}`,
+      name: `${profile.fullName} · Software & Translation`,
       url: siteUrl,
-      founder: { '@id': `${siteUrl}/#person` },
+      provider: { '@id': `${siteUrl}/#person` },
       areaServed: ['Ethiopia', 'United States', 'Worldwide'],
       address: { '@type': 'PostalAddress', addressLocality: 'Addis Ababa', addressCountry: 'ET' },
       hasOfferCatalog: {

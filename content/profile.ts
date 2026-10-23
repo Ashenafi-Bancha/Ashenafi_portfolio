@@ -4,7 +4,6 @@ export const profile = {
   lastName: 'Bancha',
   fullName: 'Ashenafi Bancha Bassa',
   role: 'Full-Stack Software Engineer',
-  company: 'Marota Tech',
   title: 'Full-Stack Software Engineer & Wolaita Language Translator',
   mission: 'I localize technology and digitalize businesses, in Ethiopia and abroad.',
   heroSummary:

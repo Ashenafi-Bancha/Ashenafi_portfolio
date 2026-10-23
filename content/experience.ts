@@ -13,20 +13,6 @@ export interface TimelineItem {
 export const timeline: TimelineItem[] = [
   {
     kind: 'work',
-    title: 'Founder & Full-Stack Software Engineer',
-    org: 'Marota Tech',
-    type: 'Founder',
-    period: 'Present',
-    current: true,
-    summary: 'Localizing technology and digitalizing businesses: websites, web apps, SaaS, mobile apps and business systems for clients in Ethiopia and abroad.',
-    highlights: [
-      'Denver Black Limo LLC (USA): booking platform, admin console and driver app',
-      'Lidya Cultural Food Zone: website and restaurant management system',
-      'Bushaashe Garuwa, Addis Limo, Dallas Café, Da Mario’s Institute and more',
-    ],
-  },
-  {
-    kind: 'work',
     title: 'Wolaita Language Translator & Reviewer',
     org: 'Qine Films · Sozo Consultancy',
     type: 'Freelance',
@@ -72,8 +58,14 @@ export const timeline: TimelineItem[] = [
     org: 'Independent',
     type: 'Freelance',
     period: '2023 — Present',
-    summary: 'Designing, shipping and supporting products for clients across mobility, hospitality, heritage tourism, fintech and education.',
-    highlights: ['End-to-end ownership: UX, data modelling, deployment and support'],
+    current: true,
+    summary: 'Designing, shipping and supporting websites, web apps, SaaS, mobile apps and business systems for clients in Ethiopia and abroad.',
+    highlights: [
+      'Denver Black Limo LLC (USA): booking platform, admin console and driver app',
+      'Lidya Cultural Food Zone: website and restaurant management system',
+      'Bushaashe Garuwa, Addis Limo, Dallas Café, Da Mario’s Institute and more',
+      'End-to-end ownership: UX, data modelling, deployment and support',
+    ],
   },
   {
     kind: 'education',

@@ -69,10 +69,9 @@ export function About() {
           <div className="flex flex-col">
             <div className="space-y-6 text-[clamp(1.15rem,1.5vw,1.4rem)] leading-relaxed">
               <RevealParagraph>
-                I&apos;m Ashenafi, a full-stack software engineer, a Wolaita language translator and the founder of{' '}
-                <strong className="font-medium">Marota Tech</strong>. I
-                studied Computer Science at Addis Ababa University, sharpened my secure-coding habits at INSA, and today I build ERP
-                systems at RedFox ICT while delivering client projects through Marota Tech.
+                I&apos;m Ashenafi, a full-stack software engineer and a Wolaita language translator. I studied Computer Science at
+                Addis Ababa University, sharpened my secure-coding habits at INSA, and today I build ERP systems at RedFox ICT while
+                delivering freelance projects for clients in Ethiopia and the USA.
               </RevealParagraph>
               <RevealParagraph className="text-muted">
                 My mission is simple: localize technology and digitalize businesses. That means software in the languages people

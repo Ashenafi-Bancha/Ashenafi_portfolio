@@ -103,7 +103,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col-reverse items-start justify-between gap-4 border-t border-line py-6 text-xs text-subtle sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {profile.fullName} · {profile.company}
+            © {new Date().getFullYear()} {profile.fullName}
           </p>
           <button
             type="button"
