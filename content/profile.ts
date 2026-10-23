@@ -25,7 +25,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: 16, suffix: '+', label: 'Web projects delivered' },
+  { value: 14, suffix: '', label: 'Software projects' },
   { value: 4, suffix: '', label: 'Translation projects' },
   { value: 9, suffix: '+', label: 'Clients in Ethiopia & USA' },
   { value: 3, suffix: '', label: 'Languages · English, Amharic, Wolaita' },
@@ -52,12 +52,11 @@ export const githubUsername = 'Ashenafi-Bancha';
 
 export const navigation = [
   { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
-  { id: 'work', label: 'Work' },
-  { id: 'translation', label: 'Translation' },
-  { id: 'process', label: 'Process' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'software', label: 'Software' },
+  { id: 'work', label: 'Projects' },
   { id: 'stack', label: 'Stack' },
+  { id: 'translation-chapter', label: 'Translation' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
 

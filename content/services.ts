@@ -5,7 +5,6 @@ export interface Service {
   deliverables: string[];
   preview?: string; // screenshot shown when hovering the service row
   examples: string[]; // project slugs
-  sectionLink?: { href: string; label: string };
 }
 
 export const services: Service[] = [
@@ -15,7 +14,7 @@ export const services: Service[] = [
     summary: 'Fast, SEO-ready websites that make a business look as good online as it is in person.',
     deliverables: ['Marketing sites', 'Multilingual sites', 'CMS & admin', 'SEO & performance'],
     preview: '/assets/projects/lidya-website.webp',
-    examples: ['lidya-cultural-food-zone', 'dallas-cafe', 'da-marios-institute'],
+    examples: ['lidya-cultural-food-zone', 'dallas-cafe', 'marota-college-lms'],
   },
   {
     id: 'apps',
@@ -47,15 +46,7 @@ export const services: Service[] = [
     summary: 'Interfaces designed around real users, in their language, before a single line of code.',
     deliverables: ['Product design', 'Design systems', 'Prototypes', 'Accessibility'],
     preview: '/assets/projects/bushaashe-garuwa.webp',
-    examples: ['bushaashe-garuwa', 'senait-mario'],
-  },
-  {
-    id: 'translation',
-    title: 'Wolaita translation',
-    summary: 'English and Amharic into Wolaita for apps, websites and film, with the cultural context kept and the spelling exactly right.',
-    deliverables: ['English → Wolaita', 'Amharic → Wolaita', 'App & UI localization', 'Film translation', 'Review & QA'],
-    examples: [],
-    sectionLink: { href: '#translation', label: 'Telebirr · The Chosen' },
+    examples: ['bushaashe-garuwa', 'addis-limo'],
   },
 ];
 
@@ -67,4 +58,4 @@ export const processSteps = [
   { title: 'Support', text: 'Monitoring, fixes and new features as your business grows. I stay with the products I ship.' },
 ];
 
-export const marqueeWords = ['Websites', 'Web Apps', 'SaaS', 'Mobile Apps', 'Business Systems', 'Wolaita Translation'];
+export const marqueeWords = ['Websites', 'Web Apps', 'SaaS', 'Mobile Apps', 'Business Systems', 'UI/UX Design'];

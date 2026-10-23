@@ -1,5 +1,6 @@
 import { About } from '@/components/sections/About';
 import { AllWork } from '@/components/sections/AllWork';
+import { Chapter } from '@/components/sections/Chapter';
 import { Contact } from '@/components/sections/Contact';
 import { Experience } from '@/components/sections/Experience';
 import { GitHubActivity } from '@/components/sections/GitHubActivity';
@@ -20,15 +21,38 @@ export default function Home() {
       <Hero />
       <MarqueeBand />
       <About />
+
+      {/* Part 01: software engineering */}
+      <Chapter
+        id="software"
+        part="Part 01"
+        title="Software"
+        accent="engineering."
+        description="Websites, web apps, SaaS platforms, mobile apps and business systems for clients in Ethiopia and the USA."
+        contents={['Services', 'Selected work', 'All projects', 'Process', 'Tech stack', 'GitHub']}
+      />
       <Services />
       <SelectedWork />
       <AllWork />
-      <Translation />
       <Process />
-      <Experience />
       <TechStack />
-      <Testimonials />
       <GitHubActivity />
+
+      {/* Part 02: Wolaita translation (warm accent so it never blends with the software work) */}
+      <div className="theme-translation translation-band">
+        <Chapter
+          id="translation-chapter"
+          part="Part 02"
+          title="Wolaita"
+          accent="translation."
+          description="English and Amharic into Wolaita: accurate, culturally sensitive translation of apps, websites and film."
+          contents={['Language pairs', 'Strengths', 'Translation projects', 'Digitalizing Wolaita']}
+        />
+        <Translation />
+      </div>
+
+      <Experience />
+      <Testimonials />
       <Contact />
     </>
   );

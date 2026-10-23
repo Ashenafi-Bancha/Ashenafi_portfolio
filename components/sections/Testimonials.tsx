@@ -9,11 +9,11 @@ import { translationPartners } from '@/content/translation';
 import { SectionHeading } from '@/components/ui/primitives';
 
 function ClientMarquee() {
-  const names = [...clients.map((client) => client.name), ...translationPartners];
+  const names = clients.map((client) => client.name);
   const row = [...names, ...names];
   return (
     <div className="mask-fade-x overflow-hidden py-4">
-      <p className="sr-only">Clients and partners: {names.join(', ')}</p>
+      <p className="sr-only">Software clients: {names.join(', ')}</p>
       <div className="flex w-max animate-marquee gap-12 hover:[animation-play-state:paused]" aria-hidden>
         {row.map((name, i) => (
           <span key={`${name}-${i}`} className="serif-accent whitespace-nowrap text-[clamp(1.75rem,3.5vw,3rem)] text-muted">
@@ -58,7 +58,7 @@ export function Testimonials() {
     <section id="testimonials" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="shell">
         <SectionHeading
-          index="09"
+          index="10"
           eyebrow="Clients & reviews"
           title={
             <>
@@ -68,7 +68,18 @@ export function Testimonials() {
         />
       </div>
       <div className="mt-12">
+        <p className="shell eyebrow mb-2">Software clients</p>
         <ClientMarquee />
+      </div>
+      <div className="theme-translation shell mt-8">
+        <p className="eyebrow mb-4">Translation partners</p>
+        <ul className="flex flex-wrap gap-2">
+          {[...translationPartners, 'Bushaashe Garuwa'].map((name) => (
+            <li key={name} className="chip !border-accent/40 !bg-accent-soft !px-4 !py-2 !text-sm !text-accent-ink">
+              {name}
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="shell mt-12">
         {testimonials.length > 0 ? (

@@ -293,6 +293,42 @@
   }
 }
 
+/* Part 02 (translation) uses a warm gold accent so it reads as a separate body of work. */
+.theme-translation {
+  --accent: #d97706;
+  --accent-ink: #b45309;
+  --accent-soft: rgb(217 119 6 / 0.12);
+  --glow: rgb(217 119 6 / 0.16);
+}
+.dark .theme-translation {
+  --accent: #f59e0b;
+  --accent-ink: #fbbf24;
+  --accent-soft: rgb(245 158 11 / 0.14);
+  --glow: rgb(245 158 11 / 0.22);
+}
+.translation-band {
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--accent) 5%, transparent) 12%, color-mix(in oklab, var(--accent) 4%, transparent) 88%, transparent);
+  border-block: 1px solid color-mix(in oklab, var(--accent) 22%, transparent);
+}
+
+/* Touch: no grey tap flash, no 300ms double-tap delay, momentum swipe rows without scrollbars. */
+a,
+button,
+[role='button'],
+label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.swipe-row {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-padding-inline: clamp(1rem, 4vw, 3rem);
+}
+.swipe-row::-webkit-scrollbar {
+  display: none;
+}
+
 /* Film grain overlay */
 .grain {
   pointer-events: none;
@@ -323,10 +359,10 @@
   }
 }
 
+/* Phones/touch: skip the grain layer entirely so scrolling stays smooth. */
 @media (max-width: 767px), (pointer: coarse) {
   .grain {
-    animation: none;
-    inset: 0;
+    display: none;
   }
 }
 

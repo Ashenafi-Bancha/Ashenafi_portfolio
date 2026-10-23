@@ -27,10 +27,10 @@ export function AllWork() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             index="04"
-            eyebrow="Web projects"
+            eyebrow="All software projects"
             title={
               <>
-                {projects.length} web projects, <span className="serif-accent text-accent-ink">one standard</span>.
+                {projects.length} software projects, <span className="serif-accent text-accent-ink">one standard</span>.
               </>
             }
           />

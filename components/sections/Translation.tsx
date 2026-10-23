@@ -67,8 +67,8 @@ export function Translation() {
     <section id="translation" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="shell">
         <SectionHeading
-          index="05"
-          eyebrow="Translation"
+          index="08"
+          eyebrow="Translation services"
           title={
             <>
               English–Wolaita translation that keeps the <span className="serif-accent text-accent-ink">meaning,</span> not just the words.

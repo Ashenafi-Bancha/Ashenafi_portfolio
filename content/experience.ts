@@ -1,5 +1,5 @@
 export interface TimelineItem {
-  kind: 'work' | 'education';
+  kind: 'work' | 'translation' | 'education';
   title: string;
   org: string;
   type: string;
@@ -12,7 +12,7 @@ export interface TimelineItem {
 
 export const timeline: TimelineItem[] = [
   {
-    kind: 'work',
+    kind: 'translation',
     title: 'Wolaita Language Translator & Reviewer',
     org: 'Qine Films · Sozo Consultancy · Bushaashe Garuwa',
     type: 'Freelance',
@@ -67,7 +67,7 @@ export const timeline: TimelineItem[] = [
     highlights: [
       'Denver Black Limo LLC (USA): booking platform, admin console and driver app',
       'Lidya Cultural Food Zone: website and restaurant management system',
-      'Bushaashe Garuwa, Addis Limo, Dallas Café, Da Mario’s Institute and more',
+      'Bushaashe Garuwa, Addis Limo, Dallas Café, Dani Lodge and more',
       'End-to-end ownership: UX, data modelling, deployment and support',
     ],
   },

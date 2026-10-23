@@ -85,7 +85,7 @@ export function TechStack() {
     <section id="stack" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="shell">
         <SectionHeading
-          index="08"
+          index="06"
           eyebrow="Tech stack"
           title={
             <>

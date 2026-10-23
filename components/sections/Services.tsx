@@ -46,7 +46,7 @@ export function Services() {
               Everything a business needs to go <span className="serif-accent text-accent-ink">digital</span>.
             </>
           }
-          description="From the first website to the systems that run the back office: one developer, end to end."
+          description="Software services: from the first website to the systems that run the back office, one developer, end to end."
         />
 
         <ul ref={list} className="mt-16 border-t border-line" onPointerLeave={() => setHovered(null)}>
@@ -106,14 +106,6 @@ export function Services() {
                                 </li>
                               );
                             })}
-                            {service.sectionLink && (
-                              <li>
-                                <a href={service.sectionLink.href} className="group inline-flex items-center gap-1.5 text-fg">
-                                  <span className="link-underline">{service.sectionLink.label}</span>
-                                  <ArrowUpRight size={14} className="text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                                </a>
-                              </li>
-                            )}
                           </ul>
                         </div>
                       </div>
