@@ -13,7 +13,7 @@ export interface TimelineItem {
 export const timeline: TimelineItem[] = [
   {
     kind: 'work',
-    title: 'Founder & Full-Stack Web Developer',
+    title: 'Founder & Full-Stack Software Engineer',
     org: 'Marota Tech',
     type: 'Founder',
     period: 'Present',
@@ -24,6 +24,15 @@ export const timeline: TimelineItem[] = [
       'Lidya Cultural Food Zone: website and restaurant management system',
       'Bushaashe Garuwa, Addis Limo, Dallas Café, Da Mario’s Institute and more',
     ],
+  },
+  {
+    kind: 'work',
+    title: 'Wolaita Language Translator & Reviewer',
+    org: 'Qine Films · Sozo Consultancy',
+    type: 'Freelance',
+    period: 'Freelance',
+    summary: 'Translating and localizing English and Amharic into Wolaita for a national mobile-money app and a film series, with the cultural context and spelling kept intact.',
+    highlights: ['Telebirr Phase 1 & 2 with Qine Films', 'The Chosen with Sozo Consultancy: promoted to reviewer'],
   },
   {
     kind: 'work',
@@ -102,4 +111,4 @@ export const certificates: Certificate[] = [
 ];
 
 export const localizationNote =
-  'Beyond code, I also translate and localize English and Amharic into Wolaytta, including work for Telebirr and The Chosen.';
+  'Wolaita language translator: English and Amharic into Wolaita, for Telebirr (with Qine Films) and The Chosen (with Sozo Consultancy).';

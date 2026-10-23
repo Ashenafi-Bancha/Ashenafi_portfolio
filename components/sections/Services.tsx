@@ -106,6 +106,14 @@ export function Services() {
                                 </li>
                               );
                             })}
+                            {service.sectionLink && (
+                              <li>
+                                <a href={service.sectionLink.href} className="group inline-flex items-center gap-1.5 text-fg">
+                                  <span className="link-underline">{service.sectionLink.label}</span>
+                                  <ArrowUpRight size={14} className="text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                </a>
+                              </li>
+                            )}
                           </ul>
                         </div>
                       </div>
@@ -120,7 +128,7 @@ export function Services() {
 
       <div ref={preview} aria-hidden className="pointer-events-none fixed left-0 top-0 z-50 hidden md:block">
         <AnimatePresence>
-          {hoveredService && (
+          {hoveredService?.preview && (
             <motion.div
               key={hoveredService.id}
               initial={{ opacity: 0, scale: 0.85, rotate: -4 }}

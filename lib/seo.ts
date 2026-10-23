@@ -2,8 +2,8 @@ import { profile, siteUrl, socialLinks } from '@/content/profile';
 import type { Project } from '@/content/projects';
 import { services } from '@/content/services';
 
-export const siteTitle = `${profile.fullName} | Full-Stack Web Developer in Addis Ababa, Ethiopia`;
-export const siteDescription = `${profile.title}. ${profile.mission} Websites, web apps, SaaS, mobile apps and business systems for clients in Ethiopia and the USA.`;
+export const siteTitle = `${profile.fullName} | Full-Stack Software Engineer & Wolaita Translator`;
+export const siteDescription = `${profile.title} in Addis Ababa, Ethiopia. Websites, web apps, SaaS, mobile apps and business systems for clients in Ethiopia and the USA, plus English and Amharic to Wolaita translation for Telebirr and The Chosen.`;
 export const keywords = [
   'full-stack developer Ethiopia',
   'web developer Addis Ababa',
@@ -11,6 +11,10 @@ export const keywords = [
   'SaaS developer',
   'Next.js developer Ethiopia',
   'mobile app developer Ethiopia',
+  'Wolaita translator',
+  'English to Wolaita translation',
+  'Amharic to Wolaita translation',
+  'Wolaytta translation',
   'Marota Tech',
   profile.fullName,
 ];
@@ -24,7 +28,8 @@ export const personJsonLd = {
       '@type': 'Person',
       '@id': `${siteUrl}/#person`,
       name: profile.fullName,
-      jobTitle: profile.role,
+      jobTitle: ['Full-Stack Software Engineer', 'Wolaita Language Translator'],
+      knowsAbout: ['Full-stack web development', 'Next.js', 'React', 'Node.js', 'PostgreSQL', 'Wolaita translation', 'Localization'],
       url: siteUrl,
       email: `mailto:${profile.email}`,
       telephone: profile.phoneRaw,
@@ -34,7 +39,7 @@ export const personJsonLd = {
         { '@type': 'HighSchool', name: 'Wolaita Liqa School' },
       ],
       address: { '@type': 'PostalAddress', addressLocality: 'Addis Ababa', addressCountry: 'ET' },
-      knowsLanguage: ['English', 'Amharic', 'Wolaytta'],
+      knowsLanguage: ['English', 'Amharic', 'Wolaytta (Wolaita)'],
       sameAs,
     },
     {

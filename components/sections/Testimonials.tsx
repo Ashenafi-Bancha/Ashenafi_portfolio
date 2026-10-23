@@ -5,17 +5,19 @@ import { MessageSquareQuote, Quote, Star } from 'lucide-react';
 import { useRef } from 'react';
 import { profile } from '@/content/profile';
 import { clients, testimonials } from '@/content/projects';
+import { translationPartners } from '@/content/translation';
 import { SectionHeading } from '@/components/ui/primitives';
 
 function ClientMarquee() {
-  const row = [...clients, ...clients];
+  const names = [...clients.map((client) => client.name), ...translationPartners];
+  const row = [...names, ...names];
   return (
     <div className="mask-fade-x overflow-hidden py-4">
-      <p className="sr-only">Clients: {clients.map((client) => client.name).join(', ')}</p>
+      <p className="sr-only">Clients and partners: {names.join(', ')}</p>
       <div className="flex w-max animate-marquee gap-12 hover:[animation-play-state:paused]" aria-hidden>
-        {row.map((client, i) => (
-          <span key={`${client.name}-${i}`} className="serif-accent whitespace-nowrap text-[clamp(1.75rem,3.5vw,3rem)] text-muted">
-            {client.name}
+        {row.map((name, i) => (
+          <span key={`${name}-${i}`} className="serif-accent whitespace-nowrap text-[clamp(1.75rem,3.5vw,3rem)] text-muted">
+            {name}
             <span className="ml-12 not-italic text-accent">✦</span>
           </span>
         ))}
@@ -56,7 +58,7 @@ export function Testimonials() {
     <section id="testimonials" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="shell">
         <SectionHeading
-          index="08"
+          index="09"
           eyebrow="Clients & reviews"
           title={
             <>

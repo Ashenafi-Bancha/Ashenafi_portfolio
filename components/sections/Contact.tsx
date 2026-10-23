@@ -103,7 +103,7 @@ export function Contact() {
     <section id="contact" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="shell">
         <SectionHeading
-          index="10"
+          index="11"
           eyebrow="Contact"
           title={
             <>
@@ -118,7 +118,7 @@ export function Contact() {
             <div className="card p-7">
               <p className="eyebrow mb-3">Email</p>
               <button type="button" onClick={copyEmail} data-cursor="Copy" className="group flex w-full items-center justify-between gap-4 text-left">
-                <span className="break-all text-[clamp(1.1rem,2vw,1.5rem)] font-medium tracking-tight">{profile.email}</span>
+                <span className="min-w-0 break-all text-[clamp(0.95rem,4.1vw,1.5rem)] font-medium tracking-tight sm:break-normal">{profile.email}</span>
                 <Copy size={18} className="shrink-0 text-subtle transition-colors group-hover:text-fg" />
               </button>
             </div>

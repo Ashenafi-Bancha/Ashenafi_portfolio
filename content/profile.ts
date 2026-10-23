@@ -3,12 +3,12 @@ export const profile = {
   firstName: 'Ashenafi',
   lastName: 'Bancha',
   fullName: 'Ashenafi Bancha Bassa',
-  role: 'Full-Stack Web Developer',
+  role: 'Full-Stack Software Engineer',
   company: 'Marota Tech',
-  title: 'Full-Stack Web Developer & Founder of Marota Tech',
+  title: 'Full-Stack Software Engineer & Wolaita Language Translator',
   mission: 'I localize technology and digitalize businesses, in Ethiopia and abroad.',
   heroSummary:
-    'I build websites, web apps, SaaS platforms, mobile apps and business systems that companies in Ethiopia and the USA run on every day.',
+    'I build websites, web apps, SaaS platforms, mobile apps and business systems, and I translate English and Amharic into Wolaita with the culture and spelling exactly right.',
   location: 'Addis Ababa, Ethiopia',
   timezone: 'Africa/Addis_Ababa',
   timezoneLabel: 'GMT+3',
@@ -22,14 +22,14 @@ export const profile = {
   availability: 'Available for projects',
   currentRole: { title: 'Full-Stack Developer', company: 'RedFox ICT Solution Plc' },
   // Set to an image path (e.g. '/assets/images/me.jpg') to show your portrait in About.
-  photo: '',
+  photo: '/assets/images/ashenafi-portrait.webp',
 };
 
 export const stats = [
-  { value: 16, suffix: '+', label: 'Projects delivered' },
-  { value: 3, suffix: '+', label: 'Years building' },
-  { value: 9, suffix: '+', label: 'Clients served' },
-  { value: 2, suffix: '', label: 'Countries · Ethiopia & USA' },
+  { value: 16, suffix: '+', label: 'Web projects delivered' },
+  { value: 3, suffix: '', label: 'Translation projects' },
+  { value: 9, suffix: '+', label: 'Clients in Ethiopia & USA' },
+  { value: 3, suffix: '', label: 'Languages · English, Amharic, Wolaita' },
 ];
 
 export type SocialKey = 'github' | 'linkedin' | 'telegram' | 'whatsapp' | 'email';
@@ -55,6 +55,7 @@ export const navigation = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'work', label: 'Work' },
+  { id: 'translation', label: 'Translation' },
   { id: 'process', label: 'Process' },
   { id: 'experience', label: 'Experience' },
   { id: 'stack', label: 'Stack' },

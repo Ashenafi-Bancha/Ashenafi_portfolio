@@ -63,7 +63,7 @@ export function Experience() {
     <section id="experience" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="shell">
         <SectionHeading
-          index="06"
+          index="07"
           eyebrow="Experience & education"
           title={
             <>

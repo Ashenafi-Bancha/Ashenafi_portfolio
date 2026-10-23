@@ -32,7 +32,7 @@ export function renderOgImage({ eyebrow, title, subtitle }: { eyebrow: string; t
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#71717a' }}>
           <span>Ashenafi Bancha Bassa</span>
-          <span>Full-Stack Web Developer · Marota Tech</span>
+          <span>Full-Stack Software Engineer · Wolaita Translator</span>
         </div>
       </div>
     ),

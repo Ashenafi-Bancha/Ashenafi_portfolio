@@ -79,7 +79,7 @@ export function Hero() {
         </div>
 
         <h1 className="text-[length:var(--text-display)] font-medium leading-[0.82] tracking-[-0.065em]">
-          <span className="sr-only">{profile.fullName}, Full-Stack Web Developer in Addis Ababa, Ethiopia</span>
+          <span className="sr-only">{profile.fullName}, Full-Stack Software Engineer and Wolaita Language Translator in Addis Ababa, Ethiopia</span>
           <span ref={first} aria-hidden className="block">
             {profile.firstName}
           </span>

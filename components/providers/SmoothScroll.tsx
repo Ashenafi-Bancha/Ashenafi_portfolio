@@ -73,7 +73,11 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     const hash = window.location.hash;
     const target = hash ? document.querySelector<HTMLElement>(hash) : null;
     if (target) {
-      requestAnimationFrame(() => scrollTo(target, { immediate: true }));
+      const id = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+        scrollTo(target, { immediate: true });
+      }, 250);
+      return () => window.clearTimeout(id);
     } else {
       lenisRef.current?.scrollTo(0, { immediate: true });
     }

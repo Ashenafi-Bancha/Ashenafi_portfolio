@@ -41,7 +41,7 @@ export function Process() {
     <section ref={section} id="process" className="relative lg:h-[420vh]">
       <div className="shell py-[clamp(6rem,14vw,10rem)] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="Process"
           title={
             <>
