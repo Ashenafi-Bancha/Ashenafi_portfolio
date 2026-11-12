@@ -93,18 +93,5 @@ export const timeline: TimelineItem[] = [
   },
 ];
 
-export interface Certificate {
-  title: string;
-  issuer: string;
-  date: string;
-  credentialUrl?: string;
-}
-
-// Hidden on the site until real certificates are added: set `showCertificates` to true when you fill this in.
-export const showCertificates = false;
-export const certificates: Certificate[] = [
-  { title: 'INSA Summer Camp — Software Development', issuer: 'Information Network Security Administration', date: '2025' },
-];
-
 export const localizationNote =
   'Wolaita language translator: English and Amharic into Wolaita, for Telebirr (with Qine Films) and The Chosen (with Sozo Consultancy).';

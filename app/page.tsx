@@ -1,5 +1,6 @@
 import { About } from '@/components/sections/About';
 import { AllWork } from '@/components/sections/AllWork';
+import { Certifications } from '@/components/sections/Certifications';
 import { Chapter } from '@/components/sections/Chapter';
 import { Contact } from '@/components/sections/Contact';
 import { Experience } from '@/components/sections/Experience';
@@ -52,6 +53,7 @@ export default function Home() {
       </div>
 
       <Experience />
+      <Certifications />
       <Testimonials />
       <Contact />
     </>

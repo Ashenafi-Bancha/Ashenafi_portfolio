@@ -103,7 +103,7 @@ export function Contact() {
     <section id="contact" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="shell">
         <SectionHeading
-          index="11"
+          index="12"
           eyebrow="Contact"
           title={
             <>

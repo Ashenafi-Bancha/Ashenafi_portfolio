@@ -57,6 +57,7 @@ export const navigation = [
   { id: 'stack', label: 'Stack' },
   { id: 'translation-chapter', label: 'Translation' },
   { id: 'experience', label: 'Experience' },
+  { id: 'certifications', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
 ];
 
