@@ -288,10 +288,12 @@ export const projects: Project[] = [
     role,
     features: ['Courses & curriculum', 'Student enrolment', 'Content delivery', 'Responsive'],
     stack: ['React', 'Node.js', 'PostgreSQL', 'LMS'],
-    outcome: 'Delivered.',
+    outcome: 'Live at marota.tech.',
+    image: '/assets/projects/marota-college.webp',
     icon: School,
     gradient: ['#6366f1', '#d946ef'],
-    status: 'Delivered',
+    liveUrl: 'https://marota.tech',
+    status: 'Live',
   },
 ];
 

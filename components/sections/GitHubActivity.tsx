@@ -4,7 +4,8 @@ import { githubUsername } from '@/content/profile';
 import { getGitHubActivity } from '@/lib/github';
 import { SectionHeading } from '@/components/ui/primitives';
 
-const levelClass = ['bg-elevated', 'bg-accent/25', 'bg-accent/50', 'bg-accent/75', 'bg-accent'];
+/** GitHub's own contribution greens (light and dark values live in globals.css). */
+const levelClass = ['bg-[var(--gh-0)]', 'bg-[var(--gh-1)]', 'bg-[var(--gh-2)]', 'bg-[var(--gh-3)]', 'bg-[var(--gh-4)]'];
 
 /** Server component: live contribution graph and profile stats, cached and refreshed every 6 hours. */
 export async function GitHubActivity() {
@@ -30,11 +31,11 @@ export async function GitHubActivity() {
             eyebrow="Open source"
             title={
               <>
-                Shipping, <span className="serif-accent text-accent-ink">every week</span>.
+                Shipping, <span className="serif-accent text-[var(--gh-ink)]">every week</span>.
               </>
             }
           />
-          <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost self-start lg:self-auto">
+          <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="btn self-start border border-transparent bg-[#238636] text-white hover:bg-[#2ea043] lg:self-auto">
             <FaGithub size={16} /> @{githubUsername} <ArrowUpRight size={15} />
           </a>
         </div>

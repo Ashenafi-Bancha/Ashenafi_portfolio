@@ -152,7 +152,7 @@ export const achievements: Achievement[] = [
   },
   {
     icon: BadgeCheck,
-    value: '8',
+    value: '9',
     title: 'Live sites in production',
     text: 'Including BrokerSodo, Denver Black Limo, Damario\'s Apparel Hub and Bushaashe Garuwa.',
   },

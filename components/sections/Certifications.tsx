@@ -16,11 +16,11 @@ export function Certifications() {
   const visible = filter === 'All' ? certifications : certifications.filter((cert) => cert.category === filter);
 
   return (
-    <section id="certifications" className="py-[clamp(6rem,14vw,12rem)]">
+    <section id="certifications" className="border-t border-line py-[clamp(4rem,10vw,8rem)]">
       <div className="shell">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            index="09"
+            index="03"
             eyebrow="Achievements & certifications"
             title={
               <>

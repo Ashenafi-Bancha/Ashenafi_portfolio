@@ -60,21 +60,39 @@ function Column({ title, items }: { title: string; items: TimelineItem[] }) {
 
 export function Experience() {
   return (
-    <section id="experience" className="py-[clamp(6rem,14vw,12rem)]">
-      <div className="shell">
+    <section id="experience" className="py-[clamp(4rem,10vw,8rem)]">
+      <div className="shell grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
         <SectionHeading
-          index="08"
-          eyebrow="Experience & education"
+          index="01"
+          eyebrow="Experience"
           title={
             <>
-              Where I&apos;ve shipped, and where I <span className="serif-accent text-accent-ink">learned</span>.
+              Where I&apos;ve <span className="serif-accent text-accent-ink">shipped</span>.
             </>
           }
+          description="Roles, internships and freelance work, most recent first."
         />
-        <div className="mt-16 grid gap-16 lg:grid-cols-[1.4fr_1fr] lg:gap-24">
-          <Column title="Work" items={timeline.filter((item) => item.kind === 'work')} />
-          <Column title="Education" items={timeline.filter((item) => item.kind === 'education')} />
-        </div>
+        <Column title="Work" items={timeline.filter((item) => item.kind === 'work')} />
+      </div>
+    </section>
+  );
+}
+
+export function Education() {
+  return (
+    <section id="education" className="border-t border-line py-[clamp(4rem,10vw,8rem)]">
+      <div className="shell grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
+        <SectionHeading
+          index="02"
+          eyebrow="Education"
+          title={
+            <>
+              Where I <span className="serif-accent text-accent-ink">learned</span>.
+            </>
+          }
+          description="Computer science at Addis Ababa University, and the school that started it."
+        />
+        <Column title="Schools" items={timeline.filter((item) => item.kind === 'education')} />
       </div>
     </section>
   );

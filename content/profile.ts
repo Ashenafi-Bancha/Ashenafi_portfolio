@@ -50,15 +50,20 @@ export const socialLinks: SocialLink[] = [
 
 export const githubUsername = 'Ashenafi-Bancha';
 
-export const navigation = [
+export type NavItem = { id: string; label: string; /** Set for items that live on their own page. */ href?: string };
+
+export const navigation: NavItem[] = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'work', label: 'Projects' },
   { id: 'stack', label: 'Stack' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'certifications', label: 'Certificates' },
+  { id: 'experience', label: 'Experience', href: '/experience' },
+  { id: 'certifications', label: 'Certificates', href: '/experience#certifications' },
   { id: 'contact', label: 'Contact' },
 ];
+
+/** Link for a nav item: its own page, or a homepage section (`#id` on the homepage, `/#id` elsewhere). */
+export const navHref = (item: NavItem, pathname: string) => item.href ?? `${pathname === '/' ? '' : '/'}#${item.id}`;
 
 /** Canonical site URL: set NEXT_PUBLIC_SITE_URL in Vercel once you have a custom domain. */
 export const siteUrl =

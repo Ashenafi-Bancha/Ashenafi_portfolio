@@ -56,9 +56,9 @@ export function CommandPalette() {
         id: `nav-${item.id}`,
         group: 'Navigate' as const,
         label: item.label,
-        hint: 'Section',
+        hint: item.href ? 'Page' : 'Section',
         icon: Hash,
-        run: () => goToSection(item.id),
+        run: () => (item.href ? navigate(item.href) : goToSection(item.id)),
       })),
       ...projects.map((project) => ({
         id: `project-${project.slug}`,

@@ -5,7 +5,7 @@ import { Command, Download, Eye } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { navigation, profile, socialLinks } from '@/content/profile';
+import { navHref, navigation, profile, socialLinks } from '@/content/profile';
 import { featuredProjects } from '@/content/projects';
 import { SoundToggle } from '@/components/providers/Feedback';
 import { TransitionLink } from '@/components/providers/Transitions';
@@ -26,7 +26,6 @@ function ScrollProgress() {
 function FullscreenMenu({ onClose }: { onClose: () => void }) {
   const [preview, setPreview] = useState(0);
   const pathname = usePathname();
-  const base = pathname === '/' ? '' : '/';
 
   return (
     <motion.div
@@ -54,7 +53,7 @@ function FullscreenMenu({ onClose }: { onClose: () => void }) {
                 onMouseEnter={() => setPreview(i % featuredProjects.length)}
               >
                 <Link
-                  href={`${base}#${item.id}`}
+                  href={navHref(item, pathname)}
                   onClick={onClose}
                   className="group flex items-baseline gap-5 py-3 text-[clamp(2.25rem,6vw,5rem)] font-medium leading-none tracking-[-0.05em]"
                 >
@@ -197,7 +196,7 @@ export function Nav() {
               <ul className="flex items-center gap-1">
                 {navigation.map((item) => (
                   <li key={item.id}>
-                    <Link href={`${base}#${item.id}`} className="group rounded-full px-3 py-2 text-sm text-muted transition-colors hover:text-fg">
+                    <Link href={navHref(item, pathname)} className={`group rounded-full px-3 py-2 text-sm transition-colors hover:text-fg ${item.href && pathname === item.href ? 'text-fg' : 'text-muted'}`}>
                       <RollText>{item.label}</RollText>
                     </Link>
                   </li>

@@ -57,7 +57,7 @@ export function Testimonials() {
     <section id="testimonials" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="shell">
         <SectionHeading
-          index="10"
+          index="08"
           eyebrow="Clients & reviews"
           title={
             <>

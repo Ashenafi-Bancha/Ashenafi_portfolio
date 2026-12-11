@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     { url: siteUrl, lastModified: now, changeFrequency: 'monthly', priority: 1 },
+    { url: `${siteUrl}/experience`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     ...projects.map((project) => ({
       url: `${siteUrl}/work/${project.slug}`,
       lastModified: now,

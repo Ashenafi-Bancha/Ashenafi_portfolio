@@ -4,7 +4,7 @@ import { ArrowUp, ArrowUpRight, Download, Eye } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { navigation, profile, socialLinks } from '@/content/profile';
+import { navHref, navigation, profile, socialLinks } from '@/content/profile';
 import { useSmoothScroll } from '@/components/providers/SmoothScroll';
 import { openCv } from '@/components/ui/CvViewer';
 import { Magnetic, RollText, SocialIcon } from '@/components/ui/primitives';
@@ -80,7 +80,7 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {navigation.map((item) => (
                 <li key={item.id}>
-                  <Link href={`${base}#${item.id}`} className="group text-muted transition-colors hover:text-fg">
+                  <Link href={navHref(item, pathname)} className="group text-muted transition-colors hover:text-fg">
                     <RollText>{item.label}</RollText>
                   </Link>
                 </li>
