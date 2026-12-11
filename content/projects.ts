@@ -44,33 +44,6 @@ const role = 'Design, full-stack development and deployment';
 
 export const projects: Project[] = [
   {
-    slug: 'brokersodo',
-    title: 'BrokerSodo',
-    client: 'BrokerSodo',
-    location: 'Wolaita Sodo, Ethiopia',
-    industry: 'Marketplace · Brokerage',
-    kinds: ['Web', 'Systems'],
-    platform: 'Web App',
-    tagline: "Wolaita Sodo's broker-managed deal hub: buy, sell, rent, find jobs and tutors.",
-    description:
-      'A broker-managed listing platform: staff publish verified listings for houses, land, vehicles, phones, jobs and tutors, the public submits items and "Wanted" requests, and every contact goes through BrokerSodo so owners\' numbers stay private.',
-    challenge:
-      'In Wolaita Sodo, buying, selling and renting runs on word of mouth and informal brokers, with little trust and owners\' phone numbers exposed to everyone.',
-    solution:
-      'A bilingual (English / Amharic) platform where only BrokerSodo staff publish listings after checking them, each with a reference code. Buyers contact the brokerage, never the owner, and "Sell with us" submissions and "Wanted" requests land in an admin inbox.',
-    role,
-    features: ['Staff-managed, verified listings with reference codes', 'Owner contacts kept private', 'Sell-with-us submissions & Wanted requests inbox', 'Full-text search, maps and English / Amharic'],
-    stack: ['Next.js 15', 'TypeScript', 'Prisma', 'PostgreSQL', 'Auth.js', 'next-intl'],
-    outcome: 'Live at brokersodo.com.',
-    image: '/assets/projects/brokersodo.webp',
-    icon: Store,
-    gradient: ['#dc2626', '#1e293b'],
-    liveUrl: 'https://brokersodo.com',
-    githubUrl: gh('brokersodo'),
-    status: 'Live',
-    featured: true,
-  },
-  {
     slug: 'denver-black-limo',
     title: 'Denver Black Limo LLC',
     client: 'Denver Black Limo LLC',
@@ -94,6 +67,33 @@ export const projects: Project[] = [
     gradient: ['#3f3f46', '#b45309'],
     liveUrl: 'https://denver-blackl-imo-ec8wx.ondigitalocean.app',
     githubUrl: gh('denver-black-limo-llc'),
+    status: 'Live',
+    featured: true,
+  },
+  {
+    slug: 'brokersodo',
+    title: 'BrokerSodo',
+    client: 'BrokerSodo',
+    location: 'Wolaita Sodo, Ethiopia',
+    industry: 'Marketplace · Brokerage',
+    kinds: ['Web', 'Systems'],
+    platform: 'Web App',
+    tagline: "Wolaita Sodo's broker-managed deal hub: buy, sell, rent, find jobs and tutors.",
+    description:
+      'A broker-managed listing platform: staff publish verified listings for houses, land, vehicles, phones, jobs and tutors, the public submits items and "Wanted" requests, and every contact goes through BrokerSodo so owners\' numbers stay private.',
+    challenge:
+      'In Wolaita Sodo, buying, selling and renting runs on word of mouth and informal brokers, with little trust and owners\' phone numbers exposed to everyone.',
+    solution:
+      'A bilingual (English / Amharic) platform where only BrokerSodo staff publish listings after checking them, each with a reference code. Buyers contact the brokerage, never the owner, and "Sell with us" submissions and "Wanted" requests land in an admin inbox.',
+    role,
+    features: ['Staff-managed, verified listings with reference codes', 'Owner contacts kept private', 'Sell-with-us submissions & Wanted requests inbox', 'Full-text search, maps and English / Amharic'],
+    stack: ['Next.js 15', 'TypeScript', 'Prisma', 'PostgreSQL', 'Auth.js', 'next-intl'],
+    outcome: 'Live at brokersodo.com.',
+    image: '/assets/projects/brokersodo.webp',
+    icon: Store,
+    gradient: ['#dc2626', '#1e293b'],
+    liveUrl: 'https://brokersodo.com',
+    githubUrl: gh('brokersodo'),
     status: 'Live',
     featured: true,
   },
