@@ -135,18 +135,17 @@ export interface AITool {
   maker: string;
   icon: IconType | LucideIcon;
   color: string;
-  level: 'Expert' | 'Advanced' | 'Proficient';
 }
 
 export const aiTools: AITool[] = [
-  { name: 'Claude Code', maker: 'Anthropic', icon: SiClaude, color: '#D97757', level: 'Expert' },
-  { name: 'Cursor', maker: 'Anysphere', icon: MousePointer2, color: 'currentColor', level: 'Expert' },
-  { name: 'Antigravity', maker: 'Google', icon: Orbit, color: '#4285F4', level: 'Expert' },
-  { name: 'GitHub Copilot', maker: 'GitHub', icon: SiGithubcopilot, color: 'currentColor', level: 'Advanced' },
-  { name: 'ChatGPT', maker: 'OpenAI', icon: SiOpenai, color: 'currentColor', level: 'Advanced' },
-  { name: 'Gemini', maker: 'Google', icon: SiGooglegemini, color: '#8E75B2', level: 'Advanced' },
-  { name: 'Windsurf', maker: 'Windsurf', icon: SiWindsurf, color: '#0B9F8A', level: 'Proficient' },
-  { name: 'v0 & Bolt', maker: 'Vercel · StackBlitz', icon: SiV0, color: 'currentColor', level: 'Proficient' },
+  { name: 'Claude Code', maker: 'Anthropic', icon: SiClaude, color: '#D97757' },
+  { name: 'Cursor', maker: 'Anysphere', icon: MousePointer2, color: 'currentColor' },
+  { name: 'Antigravity', maker: 'Google', icon: Orbit, color: '#4285F4' },
+  { name: 'GitHub Copilot', maker: 'GitHub', icon: SiGithubcopilot, color: 'currentColor' },
+  { name: 'ChatGPT', maker: 'OpenAI', icon: SiOpenai, color: 'currentColor' },
+  { name: 'Gemini', maker: 'Google', icon: SiGooglegemini, color: '#8E75B2' },
+  { name: 'Windsurf', maker: 'Windsurf', icon: SiWindsurf, color: '#0B9F8A' },
+  { name: 'v0 & Bolt', maker: 'Vercel · StackBlitz', icon: SiV0, color: 'currentColor' },
 ];
 
 export const aiLearning = {

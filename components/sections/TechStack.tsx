@@ -111,7 +111,6 @@ export function TechStack() {
                 <li key={tool.name} className="flex flex-col gap-2 rounded-xl border border-line bg-bg/40 p-3">
                   <tool.icon size={20} style={{ color: tool.color }} aria-hidden />
                   <span className="text-sm font-medium leading-tight">{tool.name}</span>
-                  <span className="text-[11px] text-subtle">{tool.level}</span>
                 </li>
               ))}
             </ul>
