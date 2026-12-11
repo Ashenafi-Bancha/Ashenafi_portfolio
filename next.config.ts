@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   experimental: {
-    optimizePackageImports: ['lucide-react', 'react-icons', '@react-three/drei'],
+    optimizePackageImports: ['lucide-react', 'react-icons'],
   },
 };
 

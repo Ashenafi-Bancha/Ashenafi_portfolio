@@ -1,11 +1,9 @@
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
-import { HeroVisual } from '@/components/three/HeroVisual';
 
 export default function NotFound() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32">
-      <HeroVisual className="pointer-events-none absolute inset-0 -z-10 opacity-60" />
       <div className="shell">
         <p className="eyebrow">Error 404</p>
         <h1 className="mt-6 text-[length:var(--text-display)] font-medium leading-[0.8] tracking-[-0.07em]">404</h1>

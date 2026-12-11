@@ -1,120 +1,98 @@
-'use client';
-
-import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, Briefcase, GraduationCap, Layers, MapPin } from 'lucide-react';
 import Link from 'next/link';
-import { useRef } from 'react';
-import { profile } from '@/content/profile';
+import { SiNextdotjs, SiNodedotjs, SiPostgresql, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
+import { profile, socialLinks } from '@/content/profile';
 import { marqueeWords } from '@/content/services';
-import { HeroVisual } from '@/components/three/HeroVisual';
-import { heroState } from '@/components/three/heroState';
 import { CvButtons } from '@/components/ui/CvViewer';
-import { Magnetic, VelocityMarquee } from '@/components/ui/primitives';
-import { useIsoLayoutEffect } from '@/hooks/useIsoLayoutEffect';
-import { useTextReveal } from '@/hooks/useTextReveal';
-import { gsap, motion } from '@/lib/animations/gsap';
+import { SocialIcon, VelocityMarquee } from '@/components/ui/primitives';
 
+const coreStack = [
+  { name: 'React', icon: SiReact, color: '#61DAFB' },
+  { name: 'Next.js', icon: SiNextdotjs, color: 'currentColor' },
+  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
+  { name: 'Node.js', icon: SiNodedotjs, color: '#5FA04E' },
+  { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
+];
+
+const facts = [
+  { icon: Briefcase, label: 'Currently', value: `${profile.currentRole.title} · RedFox ICT` },
+  { icon: GraduationCap, label: 'Education', value: 'BSc Computer Science · AAU' },
+  { icon: Layers, label: 'Delivered', value: '14 projects · 9+ clients' },
+  { icon: MapPin, label: 'Based in', value: `Addis Ababa · ${profile.timezoneLabel}` },
+];
+
+/** Static, content-first hero: name, role, summary and calls to action, with a facts card. */
 export function Hero() {
-  const section = useRef<HTMLElement>(null);
-  const first = useRef<HTMLSpanElement>(null);
-  const last = useRef<HTMLSpanElement>(null);
-  const content = useRef<HTMLDivElement>(null);
-
-  useTextReveal(first, { by: 'chars', trigger: 'load', stagger: 0.035 });
-  useTextReveal(last, { by: 'chars', trigger: 'load', stagger: 0.035, delay: 0.15 });
-
-  useIsoLayoutEffect(() => {
-    const el = section.current;
-    if (!el) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const onPointer = (event: PointerEvent) => {
-      heroState.mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-      heroState.mouse.y = -((event.clientY / window.innerHeight) * 2 - 1);
-    };
-    window.addEventListener('pointermove', onPointer, { passive: true });
-
-    const ctx = gsap.context(() => {
-      // Scroll drives the globe → grid morph and lifts the copy away.
-      gsap.to(heroState, {
-        progress: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true },
-      });
-      if (!reduced) {
-        gsap.to(content.current, {
-          yPercent: -18,
-          opacity: 0.2,
-          ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true },
-        });
-        const reveal = () =>
-          gsap.from('[data-hero-fade]', { y: 24, opacity: 0, duration: motion.duration.reveal, ease: motion.ease.expo, stagger: 0.08, delay: 0.5 });
-        if (document.documentElement.hasAttribute('data-preloaded')) reveal();
-        else window.addEventListener('preloader:done', reveal, { once: true });
-      }
-    }, el);
-
-    return () => {
-      window.removeEventListener('pointermove', onPointer);
-      ctx.revert();
-      heroState.progress = 0;
-    };
-  }, []);
-
   return (
-    <section ref={section} id="home" className="relative isolate min-h-[100svh] overflow-hidden">
-      <div aria-hidden className="grid-lines pointer-events-none absolute inset-0 -z-20 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 -z-20 h-[60vmin] w-[60vmin] -translate-x-1/2 rounded-full bg-[var(--glow)] blur-[120px]" />
-      <HeroVisual className="pointer-events-none absolute inset-x-0 top-[8vh] -z-10 h-[46vh] opacity-35 md:left-[18%] md:top-[6vh] md:h-[78vh] md:opacity-100 lg:left-[30%]" />
-
-      <div ref={content} className="shell relative flex min-h-[100svh] flex-col justify-end pb-[clamp(2rem,6vh,4rem)] pt-32">
-        <div data-hero-fade className="mb-8 flex flex-wrap items-center gap-3">
-          <span className="chip !text-fg">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
+    <section id="home" className="relative flex min-h-[92svh] items-center pb-16 pt-32 sm:pt-36">
+      <div className="shell grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+        <div>
+          <p className="chip !text-fg">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden />
             {profile.availability}
-          </span>
-          <span className="chip">{profile.title}</span>
-        </div>
-
-        <h1 className="text-[length:var(--text-display)] font-medium leading-[0.82] tracking-[-0.065em]">
-          <span className="sr-only">{profile.fullName}, Full-Stack Software Engineer in Addis Ababa, Ethiopia</span>
-          <span ref={first} aria-hidden className="block">
-            {profile.firstName}
-          </span>
-          <span ref={last} aria-hidden className="serif-accent block pl-[0.06em] text-muted">
-            {profile.lastName}
-          </span>
-        </h1>
-
-        <div className="mt-10 grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end">
-          <p className="max-w-xl text-[clamp(1.1rem,1.6vw,1.5rem)] leading-snug">
-            {profile.mission} <span className="text-muted">{profile.heroSummary}</span>
           </p>
-          <div data-hero-fade className="flex flex-col gap-3 md:items-end">
-            <div className="flex flex-wrap items-center gap-3 md:justify-end">
-            <Magnetic>
-              <Link href="#contact" className="btn btn-primary group" data-cursor="Hire">
-                Start a project <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Magnetic>
-            <Magnetic>
-              <Link href="#work" className="btn btn-ghost">
-                View work <ArrowDownRight size={16} />
-              </Link>
-            </Magnetic>
-            </div>
-            <CvButtons size="sm" className="md:justify-end" />
+
+          <p className="mt-8 font-mono text-sm text-muted">Hello, I&apos;m</p>
+          <h1 className="mt-3 text-[clamp(3rem,8.5vw,7rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+            {profile.firstName} <span className="text-muted">{profile.lastName}</span>
+            <span className="sr-only">, Full-Stack Software Engineer in Addis Ababa, Ethiopia</span>
+          </h1>
+          <p className="mt-5 text-[clamp(1.4rem,2.6vw,2.1rem)] font-medium tracking-[-0.03em] text-accent-ink">{profile.title}</p>
+
+          <p className="mt-6 max-w-2xl text-[clamp(1.05rem,1.4vw,1.25rem)] leading-relaxed text-muted">
+            <span className="text-fg">{profile.mission}</span> {profile.heroSummary}
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Link href="#contact" className="btn btn-primary group">
+              Start a project <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link href="#work" className="btn btn-ghost">
+              View work <ArrowDownRight size={16} />
+            </Link>
           </div>
+          <CvButtons size="sm" className="mt-3" />
+
+          <ul className="mt-9 flex items-center gap-2" aria-label="Social links">
+            {socialLinks.map((link) => (
+              <li key={link.key}>
+                <a
+                  href={link.url}
+                  target={link.key === 'email' ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  aria-label={link.label}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors hover:bg-elevated hover:text-fg"
+                >
+                  <SocialIcon name={link.key} size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div data-hero-fade className="mt-12 flex items-center justify-between border-t border-line pt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
-          <span>{profile.location}</span>
-          <span className="hidden sm:inline">Scroll to digitalize ↓</span>
-          <span>© {new Date().getFullYear()}</span>
-        </div>
+        {/* At a glance */}
+        <aside aria-label="At a glance" className="card p-6 sm:p-8">
+          <p className="eyebrow">At a glance</p>
+          <dl className="mt-5 divide-y divide-line border-y border-line">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex items-center gap-3 py-3.5 text-sm">
+                <fact.icon size={16} className="shrink-0 text-accent-ink" aria-hidden />
+                <dt className="w-24 shrink-0 text-subtle">{fact.label}</dt>
+                <dd className="min-w-0 font-medium">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="eyebrow mt-7">Core stack</p>
+          <ul className="mt-4 grid grid-cols-3 gap-2">
+            {coreStack.map((tech) => (
+              <li key={tech.name} className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-elevated/40 px-2 py-3 text-center">
+                <tech.icon size={22} style={{ color: tech.color }} aria-hidden />
+                <span className="text-xs text-muted">{tech.name}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </section>
   );
