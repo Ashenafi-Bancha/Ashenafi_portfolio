@@ -202,7 +202,11 @@ export function Nav() {
               <SoundToggle className="hidden md:grid" />
               <ThemeToggle />
               <Magnetic className="hidden sm:inline-block">
-                <Link href={`${base}#contact`} className="btn btn-primary whitespace-nowrap !px-5 !py-3 text-sm">
+                {/* Phones: jump to the projects. Larger screens: start a project. */}
+                <Link href={`${base}#work`} className="btn btn-primary whitespace-nowrap !px-5 !py-3 text-sm md:!hidden">
+                  Projects
+                </Link>
+                <Link href={`${base}#contact`} className="btn btn-primary hidden whitespace-nowrap !px-5 !py-3 text-sm md:inline-flex">
                   Start a project
                 </Link>
               </Magnetic>
