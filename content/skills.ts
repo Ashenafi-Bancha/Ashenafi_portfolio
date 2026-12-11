@@ -37,7 +37,7 @@ import {
   SiVercel,
   SiWindsurf,
 } from 'react-icons/si';
-import { MousePointer2, Orbit, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { Cloud, MousePointer2, Orbit, ShieldCheck, type LucideIcon } from 'lucide-react';
 
 export interface Tech {
   name: string;
@@ -113,6 +113,7 @@ export const techGroups: TechGroup[] = [
       { name: 'Docker', icon: SiDocker, color: '#2496ED' },
       { name: 'Vercel', icon: SiVercel, color: 'currentColor' },
       { name: 'DigitalOcean', icon: SiDigitalocean, color: '#0080FF' },
+      { name: 'AletCloud', icon: Cloud, color: '#32A14C' },
       { name: 'Linux', icon: SiLinux, color: '#FCC624' },
       { name: 'Postman', icon: SiPostman, color: '#FF6C37' },
     ],
