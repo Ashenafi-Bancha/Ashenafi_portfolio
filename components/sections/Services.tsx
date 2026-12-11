@@ -46,7 +46,7 @@ export function Services() {
               Everything a business needs to go <span className="serif-accent text-accent-ink">digital</span>.
             </>
           }
-          description="Software services: from the first website to the systems that run the back office, one developer, end to end."
+          description="From the first website to the systems that run the back office: one developer, end to end."
         />
 
         <ul ref={list} className="mt-16 border-t border-line" onPointerLeave={() => setHovered(null)}>

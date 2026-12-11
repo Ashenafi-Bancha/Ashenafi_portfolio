@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { navigation, profile, socialLinks } from '@/content/profile';
-import { localizationNote } from '@/content/experience';
 import { useSmoothScroll } from '@/components/providers/SmoothScroll';
 import { openCv } from '@/components/ui/CvViewer';
 import { Magnetic, RollText, SocialIcon } from '@/components/ui/primitives';
@@ -59,7 +58,6 @@ export function Footer() {
           <div>
             <p className="text-lg font-medium">{profile.fullName}</p>
             <p className="mt-2 max-w-sm text-sm text-muted">{profile.title}. Computer Science graduate, Addis Ababa University.</p>
-            <p className="mt-3 max-w-sm text-sm text-subtle">{localizationNote}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {socialLinks.map((link) => (
                 <Magnetic key={link.key} strength={0.5}>

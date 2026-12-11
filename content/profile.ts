@@ -4,10 +4,10 @@ export const profile = {
   lastName: 'Bancha',
   fullName: 'Ashenafi Bancha Bassa',
   role: 'Full-Stack Software Engineer',
-  title: 'Full-Stack Software Engineer & Wolaita Language Translator',
+  title: 'Full-Stack Software Engineer',
   mission: 'I localize technology and digitalize businesses, in Ethiopia and abroad.',
   heroSummary:
-    'I build websites, web apps, SaaS platforms, mobile apps and business systems, and I translate English and Amharic into Wolaita with the culture and spelling exactly right.',
+    'I build websites, web apps, SaaS platforms, mobile apps and business systems that companies in Ethiopia and the USA run on every day.',
   location: 'Addis Ababa, Ethiopia',
   timezone: 'Africa/Addis_Ababa',
   timezoneLabel: 'GMT+3',
@@ -26,9 +26,9 @@ export const profile = {
 
 export const stats = [
   { value: 14, suffix: '', label: 'Software projects' },
-  { value: 4, suffix: '', label: 'Translation projects' },
   { value: 9, suffix: '+', label: 'Clients in Ethiopia & USA' },
-  { value: 3, suffix: '', label: 'Languages · English, Amharic, Wolaita' },
+  { value: 3, suffix: '+', label: 'Years building' },
+  { value: 2, suffix: '', label: 'Countries · Ethiopia & USA' },
 ];
 
 export type SocialKey = 'github' | 'linkedin' | 'telegram' | 'whatsapp' | 'email';
@@ -52,10 +52,9 @@ export const githubUsername = 'Ashenafi-Bancha';
 
 export const navigation = [
   { id: 'about', label: 'About' },
-  { id: 'software', label: 'Software' },
+  { id: 'services', label: 'Services' },
   { id: 'work', label: 'Projects' },
   { id: 'stack', label: 'Stack' },
-  { id: 'translation-chapter', label: 'Translation' },
   { id: 'experience', label: 'Experience' },
   { id: 'certifications', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },

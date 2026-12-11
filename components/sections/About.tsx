@@ -69,7 +69,7 @@ export function About() {
           <div className="flex flex-col">
             <div className="space-y-6 text-[clamp(1.15rem,1.5vw,1.4rem)] leading-relaxed">
               <RevealParagraph>
-                I&apos;m Ashenafi, a full-stack software engineer and a Wolaita language translator. I studied Computer Science at
+                I&apos;m Ashenafi, a full-stack software engineer. I studied Computer Science at
                 Addis Ababa University, sharpened my secure-coding habits at INSA, and today I build ERP systems at RedFox ICT while
                 delivering freelance projects for clients in Ethiopia and the USA.
               </RevealParagraph>
@@ -78,11 +78,6 @@ export function About() {
                 actually speak, designed around how local businesses really work, and built to the standard of anything abroad. From
                 a limousine company in Denver to a cultural restaurant in Ethiopia, I build the websites, apps and systems they run on
                 every day.
-              </RevealParagraph>
-              <RevealParagraph className="text-muted">
-                The same mission drives my translation work. I translate English and Amharic into Wolaita for products like
-                Telebirr and films like The Chosen, keeping the cultural context and writing Wolaita spelling correctly, which is
-                where many translators struggle.
               </RevealParagraph>
             </div>
 

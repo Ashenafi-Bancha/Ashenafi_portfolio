@@ -2,8 +2,8 @@ import { profile, siteUrl, socialLinks } from '@/content/profile';
 import type { Project } from '@/content/projects';
 import { services } from '@/content/services';
 
-export const siteTitle = `${profile.fullName} | Full-Stack Software Engineer & Wolaita Translator`;
-export const siteDescription = `${profile.title} in Addis Ababa, Ethiopia. Websites, web apps, SaaS, mobile apps and business systems for clients in Ethiopia and the USA, plus English and Amharic to Wolaita translation for Telebirr and The Chosen.`;
+export const siteTitle = `${profile.fullName} | Full-Stack Software Engineer in Addis Ababa, Ethiopia`;
+export const siteDescription = `${profile.title} in Addis Ababa, Ethiopia. Websites, web apps, SaaS platforms, mobile apps and business systems for clients in Ethiopia and the USA.`;
 export const keywords = [
   'full-stack developer Ethiopia',
   'web developer Addis Ababa',
@@ -11,10 +11,6 @@ export const keywords = [
   'SaaS developer',
   'Next.js developer Ethiopia',
   'mobile app developer Ethiopia',
-  'Wolaita translator',
-  'English to Wolaita translation',
-  'Amharic to Wolaita translation',
-  'Wolaytta translation',
   profile.fullName,
 ];
 
@@ -27,8 +23,8 @@ export const personJsonLd = {
       '@type': 'Person',
       '@id': `${siteUrl}/#person`,
       name: profile.fullName,
-      jobTitle: ['Full-Stack Software Engineer', 'Wolaita Language Translator'],
-      knowsAbout: ['Full-stack web development', 'Next.js', 'React', 'Node.js', 'PostgreSQL', 'Wolaita translation', 'Localization'],
+      jobTitle: 'Full-Stack Software Engineer',
+      knowsAbout: ['Full-stack web development', 'Next.js', 'React', 'Node.js', 'TypeScript', 'PostgreSQL', 'Mobile apps'],
       url: siteUrl,
       email: `mailto:${profile.email}`,
       telephone: profile.phoneRaw,
@@ -44,7 +40,7 @@ export const personJsonLd = {
     {
       '@type': 'ProfessionalService',
       '@id': `${siteUrl}/#service`,
-      name: `${profile.fullName} · Software & Translation`,
+      name: `${profile.fullName} · Software Development`,
       url: siteUrl,
       provider: { '@id': `${siteUrl}/#person` },
       areaServed: ['Ethiopia', 'United States', 'Worldwide'],

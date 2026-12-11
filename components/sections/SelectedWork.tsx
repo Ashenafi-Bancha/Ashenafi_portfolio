@@ -76,7 +76,7 @@ export function SelectedWork() {
   return (
     <section ref={section} id="work" className="relative overflow-hidden py-[clamp(6rem,12vw,8rem)] lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-0">
       <div className="shell lg:hidden">
-        <SectionHeading index="03" eyebrow="Software · Selected work" title={<>Work that runs <span className="serif-accent text-accent-ink">real</span> businesses.</>} />
+        <SectionHeading index="03" eyebrow="Selected work" title={<>Work that runs <span className="serif-accent text-accent-ink">real</span> businesses.</>} />
       </div>
 
       <div
@@ -86,7 +86,7 @@ export function SelectedWork() {
         <div className="hidden w-[38vw] shrink-0 flex-col justify-center pr-8 lg:flex">
           <SectionHeading
             index="03"
-            eyebrow="Software · Selected work"
+            eyebrow="Selected work"
             title={
               <>
                 Work that runs <span className="serif-accent text-accent-ink">real</span> businesses.

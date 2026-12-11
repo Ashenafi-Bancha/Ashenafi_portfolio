@@ -1,5 +1,5 @@
 export interface TimelineItem {
-  kind: 'work' | 'translation' | 'education';
+  kind: 'work' | 'education';
   title: string;
   org: string;
   type: string;
@@ -11,19 +11,6 @@ export interface TimelineItem {
 }
 
 export const timeline: TimelineItem[] = [
-  {
-    kind: 'translation',
-    title: 'Wolaita Language Translator & Reviewer',
-    org: 'Qine Films · Sozo Consultancy · Bushaashe Garuwa',
-    type: 'Freelance',
-    period: 'Freelance',
-    summary: 'Translating and localizing English and Amharic into Wolaita for a national mobile-money app, a film series and a heritage website, with the cultural context and spelling kept intact.',
-    highlights: [
-      'Telebirr Phase 1 & 2 with Qine Films',
-      'The Chosen with Sozo Consultancy: promoted to reviewer',
-      'Bushaashe Garuwa website: translating the whole site into Wolaita (in progress)',
-    ],
-  },
   {
     kind: 'work',
     title: 'Full-Stack Developer',
@@ -92,6 +79,3 @@ export const timeline: TimelineItem[] = [
     highlights: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English'],
   },
 ];
-
-export const localizationNote =
-  'Wolaita language translator: English and Amharic into Wolaita, for Telebirr (with Qine Films) and The Chosen (with Sozo Consultancy).';

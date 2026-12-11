@@ -152,9 +152,9 @@ export const achievements: Achievement[] = [
   },
   {
     icon: BadgeCheck,
-    value: 'Reviewer',
-    title: 'Promoted to translation reviewer',
-    text: 'The Chosen with Sozo Consultancy, for the quality of my Wolaita translation.',
+    value: '6',
+    title: 'Live sites in production',
+    text: 'Including Denver Black Limo, Lidya Cultural Food Zone, Bushaashe Garuwa and EthioFund.',
   },
   {
     icon: Briefcase,

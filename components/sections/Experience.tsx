@@ -63,7 +63,7 @@ export function Experience() {
     <section id="experience" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="shell">
         <SectionHeading
-          index="09"
+          index="08"
           eyebrow="Experience & education"
           title={
             <>
@@ -72,13 +72,8 @@ export function Experience() {
           }
         />
         <div className="mt-16 grid gap-16 lg:grid-cols-[1.4fr_1fr] lg:gap-24">
-          <Column title="Software engineering" items={timeline.filter((item) => item.kind === 'work')} />
-          <div className="space-y-16">
-            <div className="theme-translation">
-              <Column title="Wolaita translation" items={timeline.filter((item) => item.kind === 'translation')} />
-            </div>
-            <Column title="Education" items={timeline.filter((item) => item.kind === 'education')} />
-          </div>
+          <Column title="Work" items={timeline.filter((item) => item.kind === 'work')} />
+          <Column title="Education" items={timeline.filter((item) => item.kind === 'education')} />
         </div>
       </div>
     </section>

@@ -1,13 +1,12 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Briefcase, CornerDownLeft, Download, Eye, Hash, Languages, Mail, MessageCircle, Moon, Search, Volume2 } from 'lucide-react';
+import { ArrowRight, Briefcase, CornerDownLeft, Download, Eye, Hash, Mail, MessageCircle, Moon, Search, Volume2 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { navigation, profile } from '@/content/profile';
 import { projects } from '@/content/projects';
-import { translationProjects } from '@/content/translation';
 import { useCopyEmail, useSound } from '@/components/providers/Feedback';
 import { useSmoothScroll } from '@/components/providers/SmoothScroll';
 import { useTransitionRouter } from '@/components/providers/Transitions';
@@ -15,7 +14,7 @@ import { openCv } from './CvViewer';
 
 interface Item {
   id: string;
-  group: 'Navigate' | 'Software projects' | 'Translation projects' | 'Actions';
+  group: 'Navigate' | 'Projects' | 'Actions';
   label: string;
   hint?: string;
   icon: React.ComponentType<{ size?: number }>;
@@ -63,19 +62,11 @@ export function CommandPalette() {
       })),
       ...projects.map((project) => ({
         id: `project-${project.slug}`,
-        group: 'Software projects' as const,
+        group: 'Projects' as const,
         label: project.title,
         hint: project.industry,
         icon: Briefcase,
         run: () => navigate(`/work/${project.slug}`),
-      })),
-      ...translationProjects.map((project) => ({
-        id: `translation-${project.title}`,
-        group: 'Translation projects' as const,
-        label: project.title,
-        hint: project.partner,
-        icon: Languages,
-        run: () => goToSection('translation'),
       })),
       {
         id: 'theme',

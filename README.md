@@ -1,6 +1,6 @@
 # Ashenafi Bancha · Portfolio
 
-Personal site of **Ashenafi Bancha Bassa**, Full-Stack Software Engineer and Wolaita Language Translator. Localizing technology and digitalizing businesses, in Ethiopia and abroad.
+Personal site of **Ashenafi Bancha Bassa**, Full-Stack Software Engineer. Localizing technology and digitalizing businesses, in Ethiopia and abroad.
 
 ## Stack
 
