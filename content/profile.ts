@@ -16,8 +16,6 @@ export const profile = {
   phoneRaw: '+251938103340',
   whatsapp: 'https://wa.me/251938103340',
   bookCallUrl: `https://wa.me/251938103340?text=${encodeURIComponent("Hi Ashenafi, I'd like to book a call about a project.")}`,
-  resumeUrl: '/assets/docs/Ashenafi_Bancha_Resume.pdf',
-  resumeFileName: 'Ashenafi_Bancha_Resume.pdf',
   availability: 'Available for projects',
   currentRole: { title: 'Full-Stack Developer', company: 'RedFox ICT Solution Plc' },
   // Set to an image path (e.g. '/assets/images/me.jpg') to show your portrait in About.

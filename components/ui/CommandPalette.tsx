@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Briefcase, CornerDownLeft, Download, Eye, Hash, Mail, MessageCircle, Moon, Search, Volume2 } from 'lucide-react';
+import { ArrowRight, Briefcase, CornerDownLeft, Hash, Mail, MessageCircle, Moon, Search, Volume2 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -10,7 +10,6 @@ import { projects } from '@/content/projects';
 import { useCopyEmail, useSound } from '@/components/providers/Feedback';
 import { useSmoothScroll } from '@/components/providers/SmoothScroll';
 import { useTransitionRouter } from '@/components/providers/Transitions';
-import { openCv } from './CvViewer';
 
 interface Item {
   id: string;
@@ -21,7 +20,7 @@ interface Item {
   run: () => void;
 }
 
-/** ⌘K / Ctrl+K palette: jump to sections and projects, switch theme, copy email, download CV. */
+/** ⌘K / Ctrl+K palette: jump to sections and projects, switch theme, copy email. */
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -76,20 +75,6 @@ export function CommandPalette() {
         run: () => setTheme(resolvedTheme === 'light' ? 'dark' : 'light'),
       },
       { id: 'copy', group: 'Actions', label: 'Copy email address', hint: profile.email, icon: Mail, run: copyEmail },
-      { id: 'cv-view', group: 'Actions', label: 'View CV', hint: 'PDF', icon: Eye, run: openCv },
-      {
-        id: 'cv',
-        group: 'Actions',
-        label: 'Download CV',
-        hint: 'PDF',
-        icon: Download,
-        run: () => {
-          const a = document.createElement('a');
-          a.href = profile.resumeUrl;
-          a.download = profile.resumeFileName;
-          a.click();
-        },
-      },
       { id: 'call', group: 'Actions', label: 'Book a call', hint: 'WhatsApp', icon: MessageCircle, run: () => window.open(profile.bookCallUrl, '_blank', 'noopener') },
       { id: 'sound', group: 'Actions', label: soundOn ? 'Turn sound off' : 'Turn sound on', icon: Volume2, run: toggleSound },
     ],

@@ -2,7 +2,6 @@ import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { profile, socialLinks } from '@/content/profile';
 import { marqueeWords } from '@/content/services';
-import { CvButtons } from '@/components/ui/CvViewer';
 import { SocialIcon, VelocityMarquee } from '@/components/ui/primitives';
 
 /** Static, content-first hero: name, role, summary and calls to action. */
@@ -35,7 +34,6 @@ export function Hero() {
               View work <ArrowDownRight size={16} />
             </Link>
           </div>
-          <CvButtons size="sm" className="mt-3" />
 
           <ul className="mt-9 flex items-center gap-2" aria-label="Social links">
             {socialLinks.map((link) => (

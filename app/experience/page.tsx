@@ -5,7 +5,6 @@ import { TransitionLink } from '@/components/providers/Transitions';
 import { Certifications } from '@/components/sections/Certifications';
 import { Contact } from '@/components/sections/Contact';
 import { Education, Experience } from '@/components/sections/Experience';
-import { CvButtons } from '@/components/ui/CvViewer';
 
 const description = `Work experience, education and certifications of ${profile.fullName}, ${profile.title.toLowerCase()} in Addis Ababa, Ethiopia.`;
 
@@ -39,9 +38,6 @@ export default function ExperiencePage() {
           <p className="mt-6 max-w-2xl text-lg text-muted">
             Where I&apos;ve worked, what I studied, and the certificates behind the craft.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <CvButtons />
-          </div>
           <nav aria-label="On this page" className="mt-10 flex flex-wrap gap-2">
             {jump.map((item) => (
               <a key={item.href} href={item.href} className="chip transition-colors hover:text-fg">

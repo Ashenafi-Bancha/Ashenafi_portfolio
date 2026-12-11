@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
-import { Command, Download, Eye } from 'lucide-react';
+import { Command } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -11,7 +11,6 @@ import { SoundToggle } from '@/components/providers/Feedback';
 import { TransitionLink } from '@/components/providers/Transitions';
 import { Magnetic, ProjectCover, RollText, SocialIcon } from './primitives';
 import { ThemeToggle } from './ThemeToggle';
-import { openCv } from './CvViewer';
 
 const ease = [0.76, 0, 0.24, 1] as const;
 
@@ -120,19 +119,6 @@ function FullscreenMenu({ onClose }: { onClose: () => void }) {
                   <SocialIcon name={link.key} />
                 </a>
               ))}
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  openCv();
-                }}
-                className="btn btn-ghost !py-3 text-sm"
-              >
-                <Eye size={15} /> View CV
-              </button>
-              <a href={profile.resumeUrl} download={profile.resumeFileName} className="btn btn-ghost !py-3 text-sm">
-                <Download size={15} /> Download CV
-              </a>
             </div>
           </div>
         </motion.aside>

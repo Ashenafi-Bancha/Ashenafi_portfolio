@@ -3,7 +3,6 @@ export const en = {
   cta: {
     start: 'Start a project',
     work: 'View work',
-    cv: 'Download CV',
     copyEmail: 'Copy email',
     bookCall: 'Book a call',
   },
