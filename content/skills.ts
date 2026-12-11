@@ -84,7 +84,7 @@ export const techGroups: TechGroup[] = [
   {
     id: 'mobile',
     title: 'Mobile',
-    description: 'Cross-platform apps for drivers, donors and customers.',
+    description: 'Cross-platform mobile apps with Flutter.',
     items: [
       { name: 'Flutter', icon: SiFlutter, color: '#02569B' },
       { name: 'Dart', icon: SiDart, color: '#0175C2' },

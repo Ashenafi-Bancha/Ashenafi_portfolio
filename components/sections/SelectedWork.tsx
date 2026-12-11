@@ -92,7 +92,7 @@ export function SelectedWork() {
                 Work that runs <span className="serif-accent text-accent-ink">real</span> businesses.
               </>
             }
-            description="Six featured projects, from a US limousine company to Ethiopian hospitality and heritage. Keep scrolling."
+            description="Featured projects, from a US limousine company to Ethiopian hospitality and heritage. Keep scrolling."
           />
         </div>
         {featuredProjects.map((project, i) => (

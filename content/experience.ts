@@ -52,9 +52,10 @@ export const timeline: TimelineItem[] = [
     current: true,
     summary: 'Designing, shipping and supporting websites, web apps, SaaS, mobile apps and business systems for clients in Ethiopia and abroad.',
     highlights: [
-      'Denver Black Limo LLC (USA): booking platform, admin console and driver app',
-      'Lidya Cultural Food Zone: website and restaurant management system',
-      'Bushaashe Garuwa, Addis Limo, Dallas Café, Dani Lodge and more',
+      'Denver Black Limo LLC (USA): booking platform and admin console',
+      'BrokerSodo: broker-managed marketplace for Wolaita Sodo',
+      'Damario\'s Apparel Hub: website and production / training business system',
+      'Shiromeda Tibeb FC, Bushaashe Garuwa, Lidya, Addis Limo, ZamanaTech and more',
       'End-to-end ownership: UX, data modelling, deployment and support',
     ],
   },

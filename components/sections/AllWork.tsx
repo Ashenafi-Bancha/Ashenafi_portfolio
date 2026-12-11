@@ -8,7 +8,9 @@ import { TransitionLink } from '@/components/providers/Transitions';
 import { ProjectCover, SectionHeading } from '@/components/ui/primitives';
 
 type Filter = 'All' | ProjectKind;
-const filters: Filter[] = ['All', 'Web', 'Mobile', 'SaaS', 'Systems'];
+const allFilters: Filter[] = ['All', 'Web', 'Mobile', 'SaaS', 'Systems'];
+// Only show categories that actually have projects.
+const filters = allFilters.filter((item) => item === 'All' || projects.some((project) => project.kinds.includes(item)));
 
 const statusDot: Record<string, string> = {
   Live: 'bg-emerald-500',
@@ -30,7 +32,7 @@ export function AllWork() {
             eyebrow="All projects"
             title={
               <>
-                {projects.length} software projects, <span className="serif-accent text-accent-ink">one standard</span>.
+                {projects.length} projects, <span className="serif-accent text-accent-ink">one standard</span>.
               </>
             }
           />

@@ -152,13 +152,13 @@ export const achievements: Achievement[] = [
   },
   {
     icon: BadgeCheck,
-    value: '6',
+    value: '8',
     title: 'Live sites in production',
-    text: 'Including Denver Black Limo, Lidya Cultural Food Zone, Bushaashe Garuwa and EthioFund.',
+    text: 'Including BrokerSodo, Denver Black Limo, Damario\'s Apparel Hub and Bushaashe Garuwa.',
   },
   {
     icon: Briefcase,
-    value: '14',
+    value: '10',
     title: 'Software projects shipped',
     text: 'For clients in Ethiopia and the USA, including a US limousine company.',
   },

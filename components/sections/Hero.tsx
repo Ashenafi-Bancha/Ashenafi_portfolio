@@ -2,6 +2,7 @@ import { ArrowDownRight, ArrowRight, Briefcase, GraduationCap, Layers, MapPin } 
 import Link from 'next/link';
 import { SiNextdotjs, SiNodedotjs, SiPostgresql, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si';
 import { profile, socialLinks } from '@/content/profile';
+import { clients, projects } from '@/content/projects';
 import { marqueeWords } from '@/content/services';
 import { CvButtons } from '@/components/ui/CvViewer';
 import { SocialIcon, VelocityMarquee } from '@/components/ui/primitives';
@@ -18,7 +19,7 @@ const coreStack = [
 const facts = [
   { icon: Briefcase, label: 'Currently', value: `${profile.currentRole.title} · RedFox ICT` },
   { icon: GraduationCap, label: 'Education', value: 'BSc Computer Science · AAU' },
-  { icon: Layers, label: 'Delivered', value: '14 projects · 9+ clients' },
+  { icon: Layers, label: 'Delivered', value: `${projects.length} projects · ${clients.length} clients` },
   { icon: MapPin, label: 'Based in', value: `Addis Ababa · ${profile.timezoneLabel}` },
 ];
 

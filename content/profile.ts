@@ -25,8 +25,8 @@ export const profile = {
 };
 
 export const stats = [
-  { value: 14, suffix: '', label: 'Software projects' },
-  { value: 9, suffix: '+', label: 'Clients in Ethiopia & USA' },
+  { value: 10, suffix: '', label: 'Software projects' },
+  { value: 9, suffix: '', label: 'Clients in Ethiopia & USA' },
   { value: 3, suffix: '+', label: 'Years building' },
   { value: 2, suffix: '', label: 'Countries · Ethiopia & USA' },
 ];
