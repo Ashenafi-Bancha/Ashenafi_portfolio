@@ -35,9 +35,9 @@ export function Certifications() {
         </div>
 
         {/* Achievements */}
-        <ul className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-5">
+        <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {achievements.map((item) => (
-            <li key={item.title} className="card flex flex-col p-4 last:col-span-2 sm:p-6 lg:last:col-span-1">
+            <li key={item.title} className="card flex flex-col p-5 sm:p-6 sm:last:col-span-2 lg:last:col-span-1">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent-ink">
                 <item.icon size={18} />
               </span>
@@ -54,7 +54,7 @@ export function Certifications() {
             <BadgeCheck size={13} /> {certifications.length} certifications
           </h3>
           <LayoutGroup>
-            <div role="tablist" aria-label="Filter certifications" className="swipe-row -mx-[clamp(1rem,4vw,3rem)] flex gap-2 overflow-x-auto px-[clamp(1rem,4vw,3rem)] pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+            <div role="tablist" aria-label="Filter certifications" className="flex flex-wrap gap-2 pb-1">
               {filters.map((item) => {
                 const active = filter === item;
                 const count = item === 'All' ? certifications.length : certifications.filter((cert) => cert.category === item).length;

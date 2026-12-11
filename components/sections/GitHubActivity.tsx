@@ -13,6 +13,9 @@ export async function GitHubActivity() {
   const profileUrl = `https://github.com/${githubUsername}`;
 
   const weeks = activity ? Math.max(...activity.days.map((day) => day.week)) + 1 : 0;
+  // Phones show only the most recent weeks so the graph fits the screen without sideways scrolling.
+  const mobileWeeks = Math.min(26, weeks);
+  const mobileStart = weeks - mobileWeeks;
   const stats = activity
     ? [
         { label: 'Contributions this year', value: activity.total },
@@ -51,19 +54,20 @@ export async function GitHubActivity() {
                   </div>
                 ))}
               </dl>
-              <div className="overflow-x-auto pb-2" data-lenis-prevent-horizontal>
+              <p className="mb-3 text-xs text-subtle sm:hidden">Last 6 months</p>
+              <div className="pb-2">
                 <div
                   role="img"
                   aria-label={`${activity.total} GitHub contributions in the last year`}
-                  className="grid min-w-[720px] gap-[3px]"
-                  style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))`, gridTemplateRows: 'repeat(7, minmax(0, 1fr))', gridAutoFlow: 'column' }}
+                  className="grid gap-[3px] [grid-template-columns:repeat(var(--cols-m),minmax(0,1fr))] sm:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]"
+                  style={{ '--cols': weeks, '--cols-m': mobileWeeks, gridTemplateRows: 'repeat(7, minmax(0, 1fr))', gridAutoFlow: 'column' } as React.CSSProperties}
                 >
                   {activity.days.map((day) => (
                     <span
                       key={day.date}
                       title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`}
-                      className={`aspect-square rounded-[3px] ${levelClass[day.level] ?? levelClass[0]}`}
-                      style={{ gridColumn: day.week + 1, gridRow: day.weekday + 1 }}
+                      className={`aspect-square rounded-[2px] [grid-column:var(--c-m)] sm:rounded-[3px] sm:[grid-column:var(--c)] ${day.week < mobileStart ? 'max-sm:hidden' : ''} ${levelClass[day.level] ?? levelClass[0]}`}
+                      style={{ '--c': day.week + 1, '--c-m': day.week - mobileStart + 1, gridRow: day.weekday + 1 } as React.CSSProperties}
                     />
                   ))}
                 </div>

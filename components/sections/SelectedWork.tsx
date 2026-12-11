@@ -17,7 +17,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
         data-cursor="View"
         className="group flex h-full flex-col"
       >
-        <ProjectCover project={project} vtSource sizes="(min-width: 1024px) 45vw, 85vw" className="aspect-[16/10] w-full rounded-[var(--radius-card)] border border-line" />
+        <ProjectCover project={project} vtSource sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[16/10] w-full rounded-[var(--radius-card)] border border-line" />
         <div className="mt-5 flex items-start justify-between gap-6">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
@@ -44,7 +44,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
 
 /**
  * Desktop: the section pins and the cards travel horizontally with vertical scroll.
- * Phones / reduced motion: a native swipeable row with scroll snapping.
+ * Phones and tablets: a simple vertical list, one project per row.
  */
 export function SelectedWork() {
   const section = useRef<HTMLElement>(null);
@@ -81,7 +81,7 @@ export function SelectedWork() {
 
       <div
         ref={track}
-        className="swipe-row mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto sm:gap-6 px-[clamp(1rem,4vw,3rem)] pb-6 lg:mt-0 lg:snap-none lg:gap-10 lg:overflow-visible lg:pb-0"
+        className="mt-12 flex flex-col gap-14 px-[clamp(1rem,4vw,3rem)] sm:gap-16 lg:mt-0 lg:flex-row lg:gap-10 lg:overflow-visible"
       >
         <div className="hidden w-[38vw] shrink-0 flex-col justify-center pr-8 lg:flex">
           <SectionHeading
@@ -96,11 +96,11 @@ export function SelectedWork() {
           />
         </div>
         {featuredProjects.map((project, i) => (
-          <div key={project.slug} className="w-[85vw] shrink-0 snap-center sm:w-[60vw] lg:w-[46vw]">
+          <div key={project.slug} className="w-full lg:w-[46vw] lg:shrink-0">
             <WorkCard project={project} index={i} />
           </div>
         ))}
-        <div aria-hidden className="w-px shrink-0" />
+        <div aria-hidden className="hidden w-px shrink-0 lg:block" />
       </div>
     </section>
   );
